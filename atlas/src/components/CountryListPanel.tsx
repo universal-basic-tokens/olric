@@ -1,3 +1,4 @@
+import flags from "../flags.json";
 import { hasAlternative, metricValue, showMetric } from "../utils/calc";
 import React, { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
@@ -32,6 +33,9 @@ export const CountryListPanel: React.FC<CountryListPanelProps> = ({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterOption>("all");
 
+  const title = (c: CountryRecord) =>
+    c[("name_" + lang) as "name_tr" | "name_en" | "name_de" | "name_es"] ||
+    c.name_en;
   const filtered = useMemo(() => {
     const normalize = (v: string) =>
       v
@@ -58,8 +62,8 @@ export const CountryListPanel: React.FC<CountryListPanelProps> = ({
         if (a.status === "computable" && b.status !== "computable") return -1;
         if (a.status !== "computable" && b.status === "computable") return 1;
 
-        const nameA = lang === "tr" ? a.name_tr : a.name_en;
-        const nameB = lang === "tr" ? b.name_tr : b.name_en;
+        const nameA = title(a),
+          nameB = title(b);
         return nameA.localeCompare(nameB, lang);
       });
   }, [countries, query, filter, lang]);
@@ -145,10 +149,21 @@ export const CountryListPanel: React.FC<CountryListPanelProps> = ({
                 onClick={() => onSelectCountry(c.iso3)}
                 aria-current={isSelected ? "true" : undefined}
               >
+                {flags.includes(c.iso3) ? (
+                  <img
+                    className="row-flag"
+                    loading="lazy"
+                    src={
+                      (window as any).flagData?.[c.iso3] ||
+                      import.meta.env.BASE_URL + "flags/" + c.iso3 + ".svg"
+                    }
+                    alt=""
+                  />
+                ) : (
+                  <span className="row-flag" />
+                )}
                 <div className="row-left">
-                  <span className="row-name">
-                    {lang === "tr" ? c.name_tr : c.name_en}
-                  </span>
+                  <span className="row-name">{title(c)}</span>
                   <span className="row-sub">
                     {c.iso3} · {c.wage_year || "—"} ·{" "}
                     {hasAlternative(c)

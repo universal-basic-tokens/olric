@@ -1,3 +1,4 @@
+import { Space, spaceText, type Target } from "./Space";
 import {
   drawNames,
   type Place,
@@ -113,7 +114,15 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     }, 8500);
   }, []);
   const [zoom, setZoom] = useState(1);
+  const bodies = useRef<Target[]>([]);
+  const [planet, labelPlanet] = useState<Target | null>(null);
+  const cosmic = mode === "globe" && zoom < 0.72;
+  useEffect(() => {
+    labelPlanet(null);
+    setHovered(null);
+  }, [zoom, mode]);
   const autoRotate =
+    zoom >= 0.3 &&
     zoom < 2 &&
     inView &&
     !busy &&
@@ -190,6 +199,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       fromMap.current = false;
       if (zoom > 2) return;
     }
+    if (zoom < 0.85) setZoom(1);
     if (zoom > 6) setZoom(4);
     const [lon, lat] = country.center;
     speed.current = { time: 0, x: 0, y: 0 };
@@ -408,7 +418,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       );
     position.current?.({ projection, globe: mode === "globe", lon, lat });
     // Pin marker for selected country (helps locate small islands)
-    if (selectedIso3 && zoom < 5) {
+    if (selectedIso3 && zoom >= 0.72 && zoom < 5) {
       const sel = countriesByIso.get(selectedIso3);
       if (sel) {
         const projected = projection(sel.center);
@@ -591,7 +601,10 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
   );
 
   const limitZoom = (n: number) =>
-    Math.max(0.85, Math.min(mode === "globe" ? 1600 : 6, n));
+    Math.max(
+      mode === "globe" ? 0.03 : 0.85,
+      Math.min(mode === "globe" ? 1600 : 6, n),
+    );
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     touch.current.set(e.pointerId, [e.clientX, e.clientY]);
@@ -694,7 +707,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       return;
     }
 
-    if (autoRotate) return;
+    if (autoRotate || cosmic) return;
     const iso3 = findCountryAtPoint(e.clientX, e.clientY);
     if (iso3 && iso3 !== selectedIso3) {
       if (hovered?.iso3 === iso3) return;
@@ -722,6 +735,24 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     )
       speed.current = { time: 0, x: 0, y: 0 };
     if (!movedDuringDragRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect(),
+        x = e.clientX - rect.left,
+        y = e.clientY - rect.top;
+      const inEarth =
+        Math.hypot(x - rect.width / 2, y - rect.height / 2) <=
+        Math.min(rect.width, rect.height) * zoom * 0.495;
+      if (mode === "globe" && !inEarth) {
+        labelPlanet(
+          bodies.current.find((p) => Math.hypot(p.x - x, p.y - y) < p.r) ??
+            null,
+        );
+        return;
+      }
+      labelPlanet(null);
+      if (cosmic) {
+        setZoom(1);
+        return;
+      }
       const iso3 = findCountryAtPoint(e.clientX, e.clientY);
       if (iso3) {
         setHovered(null);
@@ -768,7 +799,9 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
 
   return (
     <section
-      className="globe-stage"
+      className={
+        "globe-stage" + (cosmic ? " cosmic" : "") + (zoom < 0.1 ? " deep" : "")
+      }
       aria-label={mode === "globe" ? t.globeMode : t.flatMode}
     >
       <Sky />
@@ -853,6 +886,16 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
           aria-label={t.appTitle + " · " + t.search}
         />
 
+        {mode === "globe" && <Space zoom={zoom} hits={bodies} />}
+        {planet && (
+          <span
+            className="planet-label"
+            role="status"
+            style={{ left: planet.x, top: planet.y + planet.r + 5 }}
+          >
+            {spaceText(lang)[planet.id]}
+          </span>
+        )}
         <Visits lang={lang} rows={countriesByIso} position={position} />
         {/* Hover Tooltip */}
         {hovered && hoveredCountry && (
@@ -912,6 +955,15 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
           >
             © OpenStreetMap
           </a>
+        </div>
+      )}
+      {cosmic && (
+        <div className="space-nav">
+          <span>{spaceText(lang)[zoom < 0.18 ? 8 : 9]}</span>
+          <button onClick={() => setZoom(1)}>
+            <Globe size={15} />
+            {spaceText(lang)[7]}
+          </button>
         </div>
       )}
       <div className="legend">

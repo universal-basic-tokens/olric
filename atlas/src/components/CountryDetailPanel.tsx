@@ -105,12 +105,29 @@ export const CountryDetailPanel: React.FC<CountryDetailPanelProps> = ({
     <div className="detail-panel">
       <h2 className="country-title">
         {flag && <img src={flag} alt="" />}
-        {lang === "tr" ? c.name_tr : c.name_en}
+        <span>
+          {c[
+            ("name_" + lang) as "name_tr" | "name_en" | "name_de" | "name_es"
+          ] || c.name_en}
+        </span>
+        <small className="geo-code">{c.iso3}</small>
       </h2>
       <div className="metric" aria-live="polite">
+        <i className="measure-line" aria-hidden="true" />
         <p>
-          {gdp ? t.gdp : monthly ? t.monthly : t.work} · {fmt(budgetUsd)} USD
-          {gdp ? " × 12" : ""}
+          {gdp || monthly ? (
+            <>
+              {gdp ? t.gdp : t.monthly} · {fmt(budgetUsd)} USD
+              {gdp ? " × 12" : ""}
+            </>
+          ) : (
+            {
+              tr: `${fmt(budgetUsd)} USD’lik yapay zekâ bütçesi için çalışma süresi`,
+              en: `Work time for a ${fmt(budgetUsd)} USD AI budget`,
+              de: `Arbeitszeit für ein KI-Budget von ${fmt(budgetUsd)} USD`,
+              es: `Tiempo de trabajo para un presupuesto de IA de ${fmt(budgetUsd)} USD`,
+            }[lang]
+          )}
         </p>
         {value !== null ? (
           <>

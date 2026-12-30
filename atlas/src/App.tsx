@@ -97,7 +97,14 @@ export const App: React.FC = () => {
   const [custom, showCustom] = useState(false);
   const go = (tab: SidebarTab) => {
     setActiveTab(tab);
-    document.querySelector(".sidebar")?.scrollTo(0, 0);
+    const side = document.querySelector(".sidebar");
+    side?.scrollTo(0, 0);
+    if (
+      side &&
+      window.matchMedia("(max-width:800px)").matches &&
+      side.getBoundingClientRect().top < 0
+    )
+      requestAnimationFrame(() => side.scrollIntoView({ block: "start" }));
   };
   const [focusId, refocus] = useState(0);
   const choose = (id: string) => {

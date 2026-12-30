@@ -2,6 +2,7 @@ import { Component, StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./styles/atlas.css";
+import "./styles/orbit.css";
 
 class Recovery extends Component<{ children: ReactNode }> {
   state = { failed: false };
