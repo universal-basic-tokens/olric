@@ -1,0 +1,44 @@
+{
+  "name": "yapay-zeka-erisim-atlasi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yapay Zekaya Erisim Toplulugu — Acik Kaynak Dunya Atlasi (Hafta 1)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data:build": "node scripts/data.mjs",
+    "data:fetch": "node scripts/data.mjs --fetch",
+    "offline": "npm run build && node scripts/offline.mjs",
+    "build:help": "tsc -b && vite build --base / --outDir dist-root && node scripts/bundle-help.mjs",
+    "deploy:help": "npm run build:help && wrangler deploy --config wrangler.help.jsonc"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@mapbox/vector-tile": "^2.0.4",
+    "csv-parse": "^7.0.3",
+    "d3-geo": "^3.1.1",
+    "flag-icons": "^7.10.0",
+    "lucide-react": "^0.468.0",
+    "pbf": "^4.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "topojson-client": "^3.1.0",
+    "world-countries": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "prettier": "^3.10.3",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

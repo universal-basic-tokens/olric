@@ -1,0 +1,10 @@
+dist-help/
+.wrangler/
+node_modules/
+dist/
+*.tsbuildinfo
+dist-root/
+data/raw/
+.env*
+.dev.vars*
+*.log

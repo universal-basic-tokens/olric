@@ -1,0 +1,987 @@
+{
+  "DZA": {
+    "name": "Office national des statistiques",
+    "url": "https://www.ons.dz",
+    "via": "UNSD"
+  },
+  "AGO": {
+    "name": "Instituto Nacional de Estatistica",
+    "url": "https://www.ine.gov.ao/",
+    "via": "UNSD"
+  },
+  "BEN": {
+    "name": "Institut national de la statistique et de l'analyse economique",
+    "url": "https://www.insae-bj.org/",
+    "via": "UNSD"
+  },
+  "BWA": {
+    "name": "Central Statistical Office",
+    "url": "https://www.cso.gov.bw/",
+    "via": "UNSD"
+  },
+  "BFA": {
+    "name": "Institut National de la Statistique des et de la D&eacute;mographie",
+    "url": "https://www.insd.bf/n/",
+    "via": "UNSD"
+  },
+  "BDI": {
+    "name": "Institut de Statistiques et d'etudes Economuques",
+    "url": "https://www.isteebu.bi/",
+    "via": "UNSD"
+  },
+  "CPV": {
+    "name": "Instituto Nacional de Estatistica",
+    "url": "https://www.ine.cv",
+    "via": "UNSD"
+  },
+  "CMR": {
+    "name": "Institut Nationalde la Statistique",
+    "url": "https://www.statistics-cameroon.org/",
+    "via": "UNSD"
+  },
+  "CAF": {
+    "name": "Direction G&eacute;n&eacute;rale de la Statistiques, des Etudes Economiques&nbsp;et Sociales",
+    "url": "https://www.stat-centrafrique.com/",
+    "via": "UNSD"
+  },
+  "TCD": {
+    "name": "Institut National de la Statistique des Etudes Economiques et Demographiques",
+    "url": "https://www.inseed-tchad.org/",
+    "via": "UNSD"
+  },
+  "CIV": {
+    "name": "Institut National de la Statistique",
+    "url": "https://www.ins.ci/",
+    "via": "UNSD"
+  },
+  "DJI": {
+    "name": "Minist&egrave;re de l'Economie, des Finances et de la Planification, charg&eacute; de la Privatisation",
+    "url": "https://www.ministere-finances.dj/",
+    "via": "UNSD"
+  },
+  "EGY": {
+    "name": "Central Agency for Public Mobilization and Statistics",
+    "url": "https://www.capmas.gov.eg/",
+    "via": "UNSD"
+  },
+  "GNQ": {
+    "name": "Direcci&oacute;n G&eacute;n&eacute;ral de Estad&iacute;stica y Cuentas Nacionales",
+    "url": "https://www.inege.gq/",
+    "via": "UNSD"
+  },
+  "ETH": {
+    "name": "Central Statistical Agency of Ethiopia",
+    "url": "https://www.csa.gov.et/",
+    "via": "UNSD"
+  },
+  "GAB": {
+    "name": "Direction G&eacute;n&eacute;rale des Statistiques",
+    "url": "https://www.stat-gabon.org/",
+    "via": "UNSD"
+  },
+  "GMB": {
+    "name": "Gambia Bureau of Statistics",
+    "url": "https://www.gbos.gm/",
+    "via": "UNSD"
+  },
+  "GHA": {
+    "name": "Ghana Statistical Services",
+    "url": "https://www.statsghana.gov.gh/",
+    "via": "UNSD"
+  },
+  "GIN": {
+    "name": "Direction Nationale de la Statistique",
+    "url": "https://www.stat-guinee.org/",
+    "via": "UNSD"
+  },
+  "GNB": {
+    "name": "Instituto Nacional de Estat&iacute;stica e Censos",
+    "url": "https://www.stat-guinebissau.com/",
+    "via": "UNSD"
+  },
+  "KEN": {
+    "name": "National Bureau of Statistics",
+    "url": "https://www.knbs.or.ke/",
+    "via": "UNSD"
+  },
+  "LSO": {
+    "name": "Lesotho Bureau of Statistics",
+    "url": "https://www.bos.gov.ls/",
+    "via": "UNSD"
+  },
+  "LBR": {
+    "name": "Liberia Institute of Statistics & Geo-Information Services",
+    "url": "https://www.tlcafrica.com/lisgis/lisgis.htm",
+    "via": "UNSD"
+  },
+  "LBY": {
+    "name": "Bureau of Statistics and Census Libya",
+    "url": "https://www.bsc.ly/",
+    "via": "UNSD"
+  },
+  "MDG": {
+    "name": "Institut National de la Statistique",
+    "url": "https://www.instat.mg/",
+    "via": "UNSD"
+  },
+  "MWI": {
+    "name": "National Statistical Office of Malawi",
+    "url": "https://www.nsomalawi.mw/",
+    "via": "UNSD"
+  },
+  "MLI": {
+    "name": "l&#8217;Institut National de la Statistique",
+    "url": "https://www.instat-mali.org/",
+    "via": "UNSD"
+  },
+  "MRT": {
+    "name": "Office National de la Statistique",
+    "url": "https://www.ons.mr",
+    "via": "UNSD"
+  },
+  "MUS": {
+    "name": "Statistics Mauritius Office",
+    "url": "https://statsmauritius.govmu.org/English/Pages/default.aspx",
+    "via": "UNSD"
+  },
+  "MAR": {
+    "name": "Direction de la Statistique",
+    "url": "https://www.hcp.ma/",
+    "via": "UNSD"
+  },
+  "MOZ": {
+    "name": "Instituto Nacional de Estatistica",
+    "url": "https://www.ine.gov.mz/",
+    "via": "UNSD"
+  },
+  "NAM": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.npc.gov.na/cbs/index.htm",
+    "via": "UNSD"
+  },
+  "NER": {
+    "name": "Institut National de la Statistique",
+    "url": "https://www.stat-niger.org/",
+    "via": "UNSD"
+  },
+  "NGA": {
+    "name": "National Bureau of Statistics",
+    "url": "https://www.nigerianstat.gov.ng",
+    "via": "UNSD"
+  },
+  "RWA": {
+    "name": "National Institute of Statistics of Rwanda",
+    "url": "https://www.statistics.gov.rw/",
+    "via": "UNSD"
+  },
+  "STP": {
+    "name": "Instituto Nacional de Estatisticas",
+    "url": "https://www.ine.st/",
+    "via": "UNSD"
+  },
+  "SEN": {
+    "name": "Agence Nationale de la Statistique de la Demographie",
+    "url": "https://www.ansd.sn/",
+    "via": "UNSD"
+  },
+  "SYC": {
+    "name": "National Bureau of Statistics",
+    "url": "https://www.nsb.gov.sc/",
+    "via": "UNSD"
+  },
+  "SLE": {
+    "name": "Statistics Sierra Leone",
+    "url": "https://www.statistics.sl/",
+    "via": "UNSD"
+  },
+  "ZAF": {
+    "name": "Statistics South Africa",
+    "url": "https://www.statssa.gov.za",
+    "via": "UNSD"
+  },
+  "SSD": {
+    "name": "National Bureau of Statistics",
+    "url": "https://ssnbs.org/",
+    "via": "UNSD"
+  },
+  "SDN": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbs.gov.sd",
+    "via": "UNSD"
+  },
+  "SWZ": {
+    "name": "Central Statistical Office",
+    "url": "https://www.swazistats.org.sz/",
+    "via": "UNSD"
+  },
+  "TGO": {
+    "name": "Direction Generale de la Statistique et de la Comptabilite Nationale",
+    "url": "https://www.stat-togo.org/",
+    "via": "UNSD"
+  },
+  "TUN": {
+    "name": "Institut national de la statistique",
+    "url": "https://www.ins.nat.tn",
+    "via": "UNSD"
+  },
+  "UGA": {
+    "name": "Uganda Bureau of Statistics",
+    "url": "https://www.ubos.org/",
+    "via": "UNSD"
+  },
+  "TZA": {
+    "name": "National Bureau of Statistics",
+    "url": "https://www.nbs.go.tz/",
+    "via": "UNSD"
+  },
+  "ZMB": {
+    "name": "Central Statistical Office of Zambia",
+    "url": "https://www.zamstats.gov.zm/",
+    "via": "UNSD"
+  },
+  "ZWE": {
+    "name": "ZIMSTAT",
+    "url": "https://www.zimstat.co.zw/",
+    "via": "UNSD"
+  },
+  "AIA": {
+    "name": "Statistics Department",
+    "url": "https://www.gov.ai/statistics/",
+    "via": "UNSD"
+  },
+  "ARG": {
+    "name": "Instituto Nacional de Estad&iacute;stica y Censos",
+    "url": "https://www.indec.gob.ar/",
+    "via": "UNSD"
+  },
+  "ABW": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbs.aw/",
+    "via": "UNSD"
+  },
+  "BHS": {
+    "name": "Department of Statistics",
+    "url": "https://statistics.bahamas.gov.bs/",
+    "via": "UNSD"
+  },
+  "BRB": {
+    "name": "Barbados Statistical Service",
+    "url": "https://www.barstats.gov.bb/",
+    "via": "UNSD"
+  },
+  "BLZ": {
+    "name": "Statistical Institute of Belize",
+    "url": "https://sib.org.bz/",
+    "via": "UNSD"
+  },
+  "BMU": {
+    "name": "Department of Statistics",
+    "url": "https://www.seaexpress.bm/portal/server.pt?open=512&objID=227&mode=2&in_hi_userid=2&cached=true",
+    "via": "UNSD"
+  },
+  "BOL": {
+    "name": "Instituto Nacional de Estad&iacute;stica",
+    "url": "https://www.ine.gob.bo/",
+    "via": "UNSD"
+  },
+  "BRA": {
+    "name": "Instituto Brasileiro de Geografia e Estat&iacute;stica (IBGE)",
+    "url": "https://www.ibge.gov.br/",
+    "via": "UNSD"
+  },
+  "CAN": {
+    "name": "Statistics Canada",
+    "url": "https://www.statcan.gc.ca/",
+    "via": "UNSD"
+  },
+  "CYM": {
+    "name": "Economics and Statistics Office",
+    "url": "https://www.eso.ky/",
+    "via": "UNSD"
+  },
+  "CHL": {
+    "name": "Instituto Nacional de Estad&iacute;sticas",
+    "url": "https://www.ine.cl/",
+    "via": "UNSD"
+  },
+  "COL": {
+    "name": "Departamento Administrativo Nacional de Estad&iacute;stica (DANE)",
+    "url": "https://www.dane.gov.co/",
+    "via": "UNSD"
+  },
+  "CRI": {
+    "name": "Instituto Nacional de Estad&iacute;stica y Censos",
+    "url": "https://www.inec.go.cr/",
+    "via": "UNSD"
+  },
+  "CUB": {
+    "name": "Oficina Nacional de Estad&iacute;sticas",
+    "url": "https://www.one.cu/",
+    "via": "UNSD"
+  },
+  "CUW": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbs.cw/",
+    "via": "UNSD"
+  },
+  "DOM": {
+    "name": "Oficina Nacional de Estad&iacute;stica",
+    "url": "https://www.one.gob.do/",
+    "via": "UNSD"
+  },
+  "ECU": {
+    "name": "Instituto Nacional de Estadisticas y Censos",
+    "url": "https://www.ecuadorencifras.gob.ec/",
+    "via": "UNSD"
+  },
+  "SLV": {
+    "name": "Direcci&oacute;n General de Estad&iacute;stica y Censos",
+    "url": "https://www.digestyc.gob.sv/",
+    "via": "UNSD"
+  },
+  "GTM": {
+    "name": "Instituto Nacional de Estad&iacute;stica",
+    "url": "https://www.ine.gob.gt/",
+    "via": "UNSD"
+  },
+  "GUY": {
+    "name": "Bureau of Statistics",
+    "url": "https://www.statisticsguyana.gov.gy/",
+    "via": "UNSD"
+  },
+  "HTI": {
+    "name": "Institut Ha&iuml;tien de Statistique&nbsp; et d&rsquo;Informatique",
+    "url": "https://www.ihsi.ht/",
+    "via": "UNSD"
+  },
+  "HND": {
+    "name": "Instituto Nacional de Estadisticas",
+    "url": "https://www.ine.gob.hn/V3/",
+    "via": "UNSD"
+  },
+  "JAM": {
+    "name": "Statistical Institute of Jamaica",
+    "url": "https://www.statinja.gov.jm/",
+    "via": "UNSD"
+  },
+  "MEX": {
+    "name": "Instituto Nacional de Estad&iacute;stica, Geograf&iacute;a (INEGI)",
+    "url": "https://www.inegi.org.mx/",
+    "via": "UNSD"
+  },
+  "NIC": {
+    "name": "Instituto Nacional de InformaciÃ³n de Desarrollo (INIDE)",
+    "url": "https://www.inide.gob.ni/",
+    "via": "UNSD"
+  },
+  "PAN": {
+    "name": "Direcci&oacute;n Nacional de Estad&iacute;stica y Censo",
+    "url": "https://www.contraloria.gob.pa/inec/",
+    "via": "UNSD"
+  },
+  "PRY": {
+    "name": "Direcci&oacute;n General de Estad&igrave;stica, Encuestas y Censos",
+    "url": "https://www.dgeec.gov.py/",
+    "via": "UNSD"
+  },
+  "PER": {
+    "name": "Instituto Nacional de Estad&iacute;stica e Inform&aacute;tica (INEI)",
+    "url": "https://www.inei.gob.pe/",
+    "via": "UNSD"
+  },
+  "LCA": {
+    "name": "Saint Lucian Government Statistics Department",
+    "url": "https://www.stats.gov.lc/",
+    "via": "UNSD"
+  },
+  "SXM": {
+    "name": "Department of Statistics",
+    "url": "https://www.sintmaartengov.org/Government/Ministry of Tourism Economic Affairs Transport and Telecommunication/stat/Pages/Statistics.aspx",
+    "via": "UNSD"
+  },
+  "SUR": {
+    "name": "General Bureau of Statistics",
+    "url": "https://www.statistics-suriname.org",
+    "via": "UNSD"
+  },
+  "TTO": {
+    "name": "Central Statistical Office",
+    "url": "https://www.cso.gov.tt/",
+    "via": "UNSD"
+  },
+  "TCA": {
+    "name": "Department of Economic Planning and Statistics",
+    "url": "https://www.depstc.org",
+    "via": "UNSD"
+  },
+  "URY": {
+    "name": "Instituto Nacional de Estad&iacute;stica",
+    "url": "https://www.ine.gub.uy/",
+    "via": "UNSD"
+  },
+  "USA": {
+    "name": "Fedstats",
+    "url": "https://fedstats.sites.usa.gov/",
+    "via": "UNSD"
+  },
+  "VEN": {
+    "name": "Instituto Nacional de Estad&iacute;stica",
+    "url": "https://www.ine.gov.ve/",
+    "via": "UNSD"
+  },
+  "ARM": {
+    "name": "NationalStatistical Service of the Republic of Armenia",
+    "url": "https://www.armstat.am",
+    "via": "UNSD"
+  },
+  "AZE": {
+    "name": "State Statistical Committee of Azerbaijan Republic",
+    "url": "https://www.stat.gov.az/?lang=en",
+    "via": "UNSD"
+  },
+  "BHR": {
+    "name": "Central Informatics Organisation - Statistics",
+    "url": "https://www.cio.gov.bh/",
+    "via": "UNSD"
+  },
+  "BGD": {
+    "name": "Bureau of Statistics",
+    "url": "https://www.bbs.gov.bd/",
+    "via": "UNSD"
+  },
+  "BTN": {
+    "name": "National Statistics Bureau",
+    "url": "https://www.nsb.gov.bt",
+    "via": "UNSD"
+  },
+  "BRN": {
+    "name": "Statistics- Department of Economic Planning and Development",
+    "url": "https://www.depd.gov.bn/dept_dos.html",
+    "via": "UNSD"
+  },
+  "KHM": {
+    "name": "National Institute of Statistics",
+    "url": "https://www.nis.gov.kh",
+    "via": "UNSD"
+  },
+  "CHN": {
+    "name": "National Bureau of Statistics of China",
+    "url": "https://www.stats.gov.cn",
+    "via": "UNSD"
+  },
+  "HKG": {
+    "name": "Census and Statistics Department",
+    "url": "https://www.censtatd.gov.hk",
+    "via": "UNSD"
+  },
+  "MAC": {
+    "name": "Statistics and Census Service",
+    "url": "https://www.dsec.gov.mo",
+    "via": "UNSD"
+  },
+  "CYP": {
+    "name": "Statistical Service of the Republica of Cyprus",
+    "url": "https://www.mof.gov.cy/mof/cystat/statistics.nsf",
+    "via": "UNSD"
+  },
+  "GEO": {
+    "name": "National Statistics Office of Georgia",
+    "url": "https://www.geostat.ge/index.php?lang=eng",
+    "via": "UNSD"
+  },
+  "IND": {
+    "name": "Ministry of Statistcs and Programme Implementation",
+    "url": "https://www.mospi.gov.in",
+    "via": "UNSD"
+  },
+  "IDN": {
+    "name": "BPS- Statistics Indonesia",
+    "url": "https://www.bps.go.id",
+    "via": "UNSD"
+  },
+  "IRN": {
+    "name": "Statistical Centre of Iran",
+    "url": "https://www.amar.org.ir/",
+    "via": "UNSD"
+  },
+  "IRQ": {
+    "name": "Central Organization for Statistics and Information Technology (COSIT)",
+    "url": "https://cosit.gov.iq/english/index.php",
+    "via": "UNSD"
+  },
+  "ISR": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbs.gov.il",
+    "via": "UNSD"
+  },
+  "JPN": {
+    "name": "Office of Director-General for Policy Planning (Statistical Standards)",
+    "url": "https://www.soumu.go.jp/english/dgpp_ss/seido/guide/2011ver/07.htm",
+    "via": "UNSD"
+  },
+  "JOR": {
+    "name": "Department of Statistics",
+    "url": "https://www.dos.gov.jo",
+    "via": "UNSD"
+  },
+  "KAZ": {
+    "name": "Statistical Office",
+    "url": "https://www.stat.gov.kz/",
+    "via": "UNSD"
+  },
+  "KGZ": {
+    "name": "National Statistical Committee of Kyrgyz Republic",
+    "url": "https://www.stat.kg",
+    "via": "UNSD"
+  },
+  "KOR": {
+    "name": "Statistcs Korea",
+    "url": "https://kostat.go.kr",
+    "via": "UNSD"
+  },
+  "KWT": {
+    "name": "Central Statistical Office",
+    "url": "https://www.csb.gov.kw/Default_EN.aspx",
+    "via": "UNSD"
+  },
+  "LAO": {
+    "name": "Lao Statistics Bureau",
+    "url": "https://www.lsb.gov.la/",
+    "via": "UNSD"
+  },
+  "LBN": {
+    "name": "Central Administration for Statistics",
+    "url": "https://www.cas.gov.lb/",
+    "via": "UNSD"
+  },
+  "MYS": {
+    "name": "Department of Statistics Malaysia",
+    "url": "https://www.dosm.gov.my/v1/",
+    "via": "UNSD"
+  },
+  "MDV": {
+    "name": "Department of National Planning",
+    "url": "https://www.planning.gov.mv/",
+    "via": "UNSD"
+  },
+  "MNG": {
+    "name": "National Statistical Office",
+    "url": "https://www.nso.mn",
+    "via": "UNSD"
+  },
+  "MMR": {
+    "name": "Central Statistical Organization",
+    "url": "https://www.csostat.gov.mm/",
+    "via": "UNSD"
+  },
+  "NPL": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbs.gov.np/",
+    "via": "UNSD"
+  },
+  "OMN": {
+    "name": "National Center for Statistics & Information",
+    "url": "https://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx",
+    "via": "UNSD"
+  },
+  "PAK": {
+    "name": "Federal Bureau of Statistics",
+    "url": "https://www.pbs.gov.pk/",
+    "via": "UNSD"
+  },
+  "PHL": {
+    "name": "Philippine Statistics Authority",
+    "url": "https://www.psa.gov.ph/",
+    "via": "UNSD"
+  },
+  "QAT": {
+    "name": "Statistics Authority",
+    "url": "https://www.qsa.gov.qa/eng/index.htm",
+    "via": "UNSD"
+  },
+  "SAU": {
+    "name": "General Authority for Statistcs",
+    "url": "https://www.stats.gov.sa/en",
+    "via": "UNSD"
+  },
+  "SGP": {
+    "name": "Singapore Department of Statistics",
+    "url": "https://www.singstat.gov.sg/",
+    "via": "UNSD"
+  },
+  "LKA": {
+    "name": "Department of Census and Statistics",
+    "url": "https://www.statistics.gov.lk/",
+    "via": "UNSD"
+  },
+  "PSE": {
+    "name": "Palestinian Central Bureau of Statistics",
+    "url": "https://www.pcbs.gov.ps",
+    "via": "UNSD"
+  },
+  "SYR": {
+    "name": "Central Bureau of Statistics",
+    "url": "https://www.cbssyr.org",
+    "via": "UNSD"
+  },
+  "TJK": {
+    "name": "State Statistical Committee of Tajikistan",
+    "url": "https://www.stat.tj/",
+    "via": "UNSD"
+  },
+  "THA": {
+    "name": "National Statistical Office",
+    "url": "https://www.nso.go.th",
+    "via": "UNSD"
+  },
+  "TLS": {
+    "name": "Direc&ccedil;&aacute;o Nacional de Estatistica",
+    "url": "https://dne.mof.gov.tl/index.htm",
+    "via": "UNSD"
+  },
+  "TUR": {
+    "name": "Turkish Statistical Institute",
+    "url": "https://www.turkstat.gov.tr/",
+    "via": "UNSD"
+  },
+  "ARE": {
+    "name": "Federal Competitiveness & Statistics Authority",
+    "url": "https://www.fcsa.gov.ae/",
+    "via": "UNSD"
+  },
+  "UZB": {
+    "name": "State Committee of the Republic of Uzbekistan on Statistics",
+    "url": "https://www.stat.uz",
+    "via": "UNSD"
+  },
+  "VNM": {
+    "name": "General Statistics Office",
+    "url": "https://www.gso.gov.vn",
+    "via": "UNSD"
+  },
+  "ALA": {
+    "name": "Statistics &Aring;land",
+    "url": "https://www.asub.ax",
+    "via": "UNSD"
+  },
+  "ALB": {
+    "name": "Institute of Statistics (INSTAT)",
+    "url": "https://www.instat.gov.al/",
+    "via": "UNSD"
+  },
+  "AND": {
+    "name": "Departament d'Estad&iacute;stica",
+    "url": "https://www.estadistica.ad",
+    "via": "UNSD"
+  },
+  "AUT": {
+    "name": "Statistics Austria",
+    "url": "https://www.statistik.at",
+    "via": "UNSD"
+  },
+  "BLR": {
+    "name": "National Statistical Committee of the Republic of Belarus",
+    "url": "https://belstat.gov.by",
+    "via": "UNSD"
+  },
+  "BEL": {
+    "name": "Statistics Belgium",
+    "url": "https://www.statbel.fgov.be/",
+    "via": "UNSD"
+  },
+  "BIH": {
+    "name": "Agency for Statistics of Bosnia and Herzegovina",
+    "url": "https://www.bhas.ba",
+    "via": "UNSD"
+  },
+  "BGR": {
+    "name": "National Statistical Institute of the Republic of Bulgaria",
+    "url": "https://www.nsi.bg/",
+    "via": "UNSD"
+  },
+  "HRV": {
+    "name": "Croatian Bureau of Statistics",
+    "url": "https://www.dzs.hr/",
+    "via": "UNSD"
+  },
+  "CZE": {
+    "name": "Czech Statistical Office",
+    "url": "https://www.czso.cz",
+    "via": "UNSD"
+  },
+  "DNK": {
+    "name": "Statistics Denmark",
+    "url": "https://www.dst.dk/",
+    "via": "UNSD"
+  },
+  "EST": {
+    "name": "Statistics Estonia",
+    "url": "https://www.stat.ee/",
+    "via": "UNSD"
+  },
+  "FRO": {
+    "name": "Statistics Faroe Islands",
+    "url": "https://www.hagstova.fo/",
+    "via": "UNSD"
+  },
+  "FIN": {
+    "name": "Statistics Finland",
+    "url": "https://www.stat.fi/",
+    "via": "UNSD"
+  },
+  "FRA": {
+    "name": "Institut National de la Statistique et des &Eacute;tudes &Eacute;conomiques",
+    "url": "https://www.insee.fr/",
+    "via": "UNSD"
+  },
+  "DEU": {
+    "name": "Federal Statistical Office",
+    "url": "https://www.destatis.de",
+    "via": "UNSD"
+  },
+  "GRC": {
+    "name": "National Statistical Service of Greece",
+    "url": "https://www.statistics.gr/",
+    "via": "UNSD"
+  },
+  "GRL": {
+    "name": "Statistics Greenland",
+    "url": "https://www.stat.gl",
+    "via": "UNSD"
+  },
+  "HUN": {
+    "name": "Hungarian Central Statistical Office",
+    "url": "https://www.ksh.hu/?lang=en",
+    "via": "UNSD"
+  },
+  "ISL": {
+    "name": "Statistics Iceland",
+    "url": "https://www.hagstofa.is/",
+    "via": "UNSD"
+  },
+  "IRL": {
+    "name": "Central Statistics Office Ireland",
+    "url": "https://www.cso.ie",
+    "via": "UNSD"
+  },
+  "ITA": {
+    "name": "National Institut of Statistics",
+    "url": "https://www.istat.it/",
+    "via": "UNSD"
+  },
+  "LVA": {
+    "name": "Central Statistical Bureau of Latvia",
+    "url": "https://www.csb.lv/",
+    "via": "UNSD"
+  },
+  "LIE": {
+    "name": "Bureau of Statistics",
+    "url": "https://www.as.llv.li/",
+    "via": "UNSD"
+  },
+  "LTU": {
+    "name": "Statistics Lithuania",
+    "url": "https://www.stat.gov.lt",
+    "via": "UNSD"
+  },
+  "LUX": {
+    "name": "STATEC",
+    "url": "https://www.statec.lu/",
+    "via": "UNSD"
+  },
+  "MLT": {
+    "name": "National Statistics Office",
+    "url": "https://www.nso.gov.mt",
+    "via": "UNSD"
+  },
+  "MDA": {
+    "name": "National Bureau of Statistics",
+    "url": "https://www.statistica.md/?lang=en",
+    "via": "UNSD"
+  },
+  "MCO": {
+    "name": "Official Government Portal",
+    "url": "https://www.gouv.mc",
+    "via": "UNSD"
+  },
+  "MNE": {
+    "name": "Statistical Office of Montenegro",
+    "url": "https://www.monstat.org/",
+    "via": "UNSD"
+  },
+  "NLD": {
+    "name": "Statistics Netherlands",
+    "url": "https://www.cbs.nl/",
+    "via": "UNSD"
+  },
+  "MKD": {
+    "name": "State Statistical Office",
+    "url": "https://www.stat.gov.mk",
+    "via": "UNSD"
+  },
+  "NOR": {
+    "name": "Statistics Norway",
+    "url": "https://www.ssb.no",
+    "via": "UNSD"
+  },
+  "POL": {
+    "name": "Statistics Poland",
+    "url": "https://www.stat.gov.pl/",
+    "via": "UNSD"
+  },
+  "PRT": {
+    "name": "Instituto Nacional de Estat&iacute;stica",
+    "url": "https://www.ine.pt/",
+    "via": "UNSD"
+  },
+  "ROU": {
+    "name": "National Institute of Statistics",
+    "url": "https://www.insse.ro/",
+    "via": "UNSD"
+  },
+  "RUS": {
+    "name": "Federal State Statistics Service",
+    "url": "https://www.gks.ru",
+    "via": "UNSD"
+  },
+  "SMR": {
+    "name": "Office of Economic Planning Data Processing and Statistics",
+    "url": "https://www.upeceds.sm/",
+    "via": "UNSD"
+  },
+  "SRB": {
+    "name": "Statistical Office of the Republic of Serbia",
+    "url": "https://webrzs.stat.gov.rs/WebSite/",
+    "via": "UNSD"
+  },
+  "SVK": {
+    "name": "Statistical Office of the Slovak Republic",
+    "url": "https://www.statistics.sk",
+    "via": "UNSD"
+  },
+  "SVN": {
+    "name": "Statistical Office of the Republic of Slovenia",
+    "url": "https://www.stat.si",
+    "via": "UNSD"
+  },
+  "ESP": {
+    "name": "Instituto Nacional de Estad&iacute;stica",
+    "url": "https://www.ine.es/",
+    "via": "UNSD"
+  },
+  "SWE": {
+    "name": "Statistics Sweden",
+    "url": "https://www.scb.se/",
+    "via": "UNSD"
+  },
+  "CHE": {
+    "name": "Swiss Federal Statistical Office",
+    "url": "https://www.bfs.admin.ch",
+    "via": "UNSD"
+  },
+  "UKR": {
+    "name": "The State Committee of Statistics of Ukraine",
+    "url": "https://www.ukrstat.gov.ua/",
+    "via": "UNSD"
+  },
+  "GBR": {
+    "name": "UK Statistics Authority",
+    "url": "https://www.statistics.gov.uk/",
+    "via": "UNSD"
+  },
+  "AUS": {
+    "name": "Australian Bureau of Statistics",
+    "url": "https://www.abs.gov.au/",
+    "via": "UNSD"
+  },
+  "COK": {
+    "name": "Cook Islands Statistics Office",
+    "url": "https://www.stats.gov.ck/",
+    "via": "UNSD"
+  },
+  "FJI": {
+    "name": "Fiji Islands Bureau of Statistics",
+    "url": "https://www.statsfiji.gov.fj",
+    "via": "UNSD"
+  },
+  "GUM": {
+    "name": "Bureau of Statistics and Plans",
+    "url": "https://www.bsp.guam.gov/",
+    "via": "UNSD"
+  },
+  "KIR": {
+    "name": "National Statistics Office",
+    "url": "https://www.spc.int/prism/Country/KI/Stats/",
+    "via": "UNSD"
+  },
+  "FSM": {
+    "name": "Government of the Federated States of Micronesia (FSM)",
+    "url": "https://www.fsmgov.org/info/people.html",
+    "via": "UNSD"
+  },
+  "MHL": {
+    "name": "Embassy of the Republic of the Marshall Islands",
+    "url": "https://www.rmiembassyus.org/",
+    "via": "UNSD"
+  },
+  "NRU": {
+    "name": "Nauru Bureau of Statistics",
+    "url": "https://www.spc.int/prism/country/nr/stats/",
+    "via": "UNSD"
+  },
+  "NZL": {
+    "name": "Statistics New Zealand",
+    "url": "https://www.stats.govt.nz/",
+    "via": "UNSD"
+  },
+  "NIU": {
+    "name": "Niue Statistics",
+    "url": "https://www.spc.int/prism/Country/NU/stats/",
+    "via": "UNSD"
+  },
+  "MNP": {
+    "name": "Department of Commerce: Central Statistics Division",
+    "url": "https://commerce.gov.mp/divisions/central-statistics/",
+    "via": "UNSD"
+  },
+  "PLW": {
+    "name": "Palau Statistics",
+    "url": "https://www.palaugov.net/stats/",
+    "via": "UNSD"
+  },
+  "PNG": {
+    "name": "National Statistical Office of Papua New Guinea",
+    "url": "https://www.nso.gov.pg/",
+    "via": "UNSD"
+  },
+  "WSM": {
+    "name": "Samoa Bureau of Statistics",
+    "url": "https://www.sbs.gov.ws/",
+    "via": "UNSD"
+  },
+  "SLB": {
+    "name": "Solomon Islands National Statistics Office",
+    "url": "https://www.spc.int/prism/country/sb/stats/",
+    "via": "UNSD"
+  },
+  "TKL": {
+    "name": "Tokelau: Statistics Unit",
+    "url": "https://www.spc.int/prism/country/tk/stats/",
+    "via": "UNSD"
+  },
+  "TON": {
+    "name": "Tonga Department of Statistics",
+    "url": "https://www.spc.int/prism/Country/TO/stats/",
+    "via": "UNSD"
+  },
+  "TUV": {
+    "name": "Central Statistics Department",
+    "url": "https://www.spc.int/prism/country/tv/stats/",
+    "via": "UNSD"
+  },
+  "VUT": {
+    "name": "Vanuatu National Statistics Office",
+    "url": "https://www.spc.int/prism/Country/VU/stats/",
+    "via": "UNSD"
+  }
+}

@@ -1,0 +1,3038 @@
+[
+  {
+    "iso3": "ABW",
+    "name_tr": "Aruba",
+    "name_en": "Aruba",
+    "center": [
+      -69.97,
+      12.52
+    ],
+    "continent": "Americas",
+    "currency": "AWG",
+    "un_m49": true
+  },
+  {
+    "iso3": "AFG",
+    "name_tr": "Afganistan",
+    "name_en": "Afghanistan",
+    "center": [
+      66.5,
+      34.16
+    ],
+    "continent": "Asia",
+    "currency": "AFN",
+    "un_m49": true
+  },
+  {
+    "iso3": "AGO",
+    "name_tr": "Angola",
+    "name_en": "Angola",
+    "center": [
+      17.98,
+      -12.18
+    ],
+    "continent": "Africa",
+    "currency": "AOA",
+    "un_m49": true
+  },
+  {
+    "iso3": "AIA",
+    "name_tr": "Anguilla",
+    "name_en": "Anguilla",
+    "center": [
+      -63.03,
+      18.24
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "ALA",
+    "name_tr": "Åland Adaları",
+    "name_en": "Åland Islands",
+    "center": [
+      19.87,
+      60.16
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ALB",
+    "name_tr": "Arnavutluk",
+    "name_en": "Albania",
+    "center": [
+      20.11,
+      40.65
+    ],
+    "continent": "Europe",
+    "currency": "ALL",
+    "un_m49": true
+  },
+  {
+    "iso3": "AND",
+    "name_tr": "Andorra",
+    "name_en": "Andorra",
+    "center": [
+      1.54,
+      42.55
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ARE",
+    "name_tr": "Birleşik Arap Emirlikleri",
+    "name_en": "United Arab Emirates",
+    "center": [
+      54.55,
+      23.47
+    ],
+    "continent": "Asia",
+    "currency": "AED",
+    "un_m49": true
+  },
+  {
+    "iso3": "ARG",
+    "name_tr": "Arjantin",
+    "name_en": "Argentina",
+    "center": [
+      -64.17,
+      -33.5
+    ],
+    "continent": "Americas",
+    "currency": "ARS",
+    "un_m49": true
+  },
+  {
+    "iso3": "ARM",
+    "name_tr": "Ermenistan",
+    "name_en": "Armenia",
+    "center": [
+      44.8,
+      40.46
+    ],
+    "continent": "Asia",
+    "currency": "AMD",
+    "un_m49": true
+  },
+  {
+    "iso3": "ASM",
+    "name_tr": "Amerikan Samoası",
+    "name_en": "American Samoa",
+    "center": [
+      -170.75,
+      -14.33
+    ],
+    "continent": "Oceania",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "ATA",
+    "name_tr": "Antarktika",
+    "name_en": "Antarctica",
+    "center": [
+      35.89,
+      -79.84
+    ],
+    "continent": "Antarctic",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "ATF",
+    "name_tr": "Fransız Güney Toprakları",
+    "name_en": "French Southern and Antarctic Lands",
+    "center": [
+      69.12,
+      -49.3
+    ],
+    "continent": "Antarctic",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ATG",
+    "name_tr": "Antigua ve Barbuda",
+    "name_en": "Antigua and Barbuda",
+    "center": [
+      -61.79,
+      17.35
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "AUS",
+    "name_tr": "Avustralya",
+    "name_en": "Australia",
+    "center": [
+      134.05,
+      -24.13
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "AUT",
+    "name_tr": "Avusturya",
+    "name_en": "Austria",
+    "center": [
+      14.13,
+      47.52
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "AZE",
+    "name_tr": "Azerbaycan",
+    "name_en": "Azerbaijan",
+    "center": [
+      47.21,
+      40.4
+    ],
+    "continent": "Asia",
+    "currency": "AZN",
+    "un_m49": true
+  },
+  {
+    "iso3": "BDI",
+    "name_tr": "Burundi",
+    "name_en": "Burundi",
+    "center": [
+      29.92,
+      -3.33
+    ],
+    "continent": "Africa",
+    "currency": "BIF",
+    "un_m49": true
+  },
+  {
+    "iso3": "BEL",
+    "name_tr": "Belçika",
+    "name_en": "Belgium",
+    "center": [
+      4.8,
+      50.79
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "BEN",
+    "name_tr": "Benin",
+    "name_en": "Benin",
+    "center": [
+      2.35,
+      10.32
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "BFA",
+    "name_tr": "Burkina Faso",
+    "name_en": "Burkina Faso",
+    "center": [
+      -1.36,
+      12.67
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "BGD",
+    "name_tr": "Bangladeş",
+    "name_en": "Bangladesh",
+    "center": [
+      89.68,
+      24.21
+    ],
+    "continent": "Asia",
+    "currency": "BDT",
+    "un_m49": true
+  },
+  {
+    "iso3": "BGR",
+    "name_tr": "Bulgaristan",
+    "name_en": "Bulgaria",
+    "center": [
+      25.16,
+      42.51
+    ],
+    "continent": "Europe",
+    "currency": "BGN",
+    "un_m49": true
+  },
+  {
+    "iso3": "BHR",
+    "name_tr": "Bahreyn",
+    "name_en": "Bahrain",
+    "center": [
+      50.55,
+      26.06
+    ],
+    "continent": "Asia",
+    "currency": "BHD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BHS",
+    "name_tr": "Bahamalar",
+    "name_en": "Bahamas",
+    "center": [
+      -77.15,
+      26.4
+    ],
+    "continent": "Americas",
+    "currency": "BSD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BIH",
+    "name_tr": "Bosna-Hersek",
+    "name_en": "Bosnia and Herzegovina",
+    "center": [
+      18.07,
+      44.09
+    ],
+    "continent": "Europe",
+    "currency": "BAM",
+    "un_m49": true
+  },
+  {
+    "iso3": "BLM",
+    "name_tr": "Saint Barthelemy",
+    "name_en": "Saint Barthélemy",
+    "center": [
+      -62.83,
+      17.9
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SHN",
+    "name_tr": "Saint Helena",
+    "name_en": "Saint Helena, Ascension and Tristan da Cunha",
+    "center": [
+      -5.71,
+      -15.95
+    ],
+    "continent": "Africa",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "BLR",
+    "name_tr": "Belarus",
+    "name_en": "Belarus",
+    "center": [
+      28.42,
+      53.82
+    ],
+    "continent": "Europe",
+    "currency": "BYN",
+    "un_m49": true
+  },
+  {
+    "iso3": "BLZ",
+    "name_tr": "Belize",
+    "name_en": "Belize",
+    "center": [
+      -88.71,
+      17.2
+    ],
+    "continent": "Americas",
+    "currency": "BZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BMU",
+    "name_tr": "Bermuda",
+    "name_en": "Bermuda",
+    "center": [
+      -64.76,
+      32.3
+    ],
+    "continent": "Americas",
+    "currency": "BMD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BOL",
+    "name_tr": "Bolivya",
+    "name_en": "Bolivia",
+    "center": [
+      -64.59,
+      -16.67
+    ],
+    "continent": "Americas",
+    "currency": "BOB",
+    "un_m49": true
+  },
+  {
+    "iso3": "BES",
+    "name_tr": "Karayip Hollandası",
+    "name_en": "Caribbean Netherlands",
+    "center": [
+      -68.25,
+      12.18
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BRA",
+    "name_tr": "Brezilya",
+    "name_en": "Brazil",
+    "center": [
+      -49.56,
+      -12.1
+    ],
+    "continent": "Americas",
+    "currency": "BRL",
+    "un_m49": true
+  },
+  {
+    "iso3": "BRB",
+    "name_tr": "Barbados",
+    "name_en": "Barbados",
+    "center": [
+      -59.57,
+      13.16
+    ],
+    "continent": "Americas",
+    "currency": "BBD",
+    "un_m49": true
+  },
+  {
+    "iso3": "BRN",
+    "name_tr": "Brunei",
+    "name_en": "Brunei",
+    "center": [
+      114.55,
+      4.45
+    ],
+    "continent": "Asia",
+    "currency": "BND",
+    "un_m49": true
+  },
+  {
+    "iso3": "BTN",
+    "name_tr": "Butan",
+    "name_en": "Bhutan",
+    "center": [
+      90.04,
+      27.54
+    ],
+    "continent": "Asia",
+    "currency": "BTN",
+    "un_m49": true
+  },
+  {
+    "iso3": "BVT",
+    "name_tr": "Bouvet Adası",
+    "name_en": "Bouvet Island",
+    "center": [
+      3.4,
+      -54.43333333
+    ],
+    "continent": "Antarctic",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "BWA",
+    "name_tr": "Botsvana",
+    "name_en": "Botswana",
+    "center": [
+      24.18,
+      -22.1
+    ],
+    "continent": "Africa",
+    "currency": "BWP",
+    "un_m49": true
+  },
+  {
+    "iso3": "CAF",
+    "name_tr": "Orta Afrika Cumhuriyeti",
+    "name_en": "Central African Republic",
+    "center": [
+      20.91,
+      6.99
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "CAN",
+    "name_tr": "Kanada",
+    "name_en": "Canada",
+    "center": [
+      -101.91,
+      60.32
+    ],
+    "continent": "Americas",
+    "currency": "CAD",
+    "un_m49": true
+  },
+  {
+    "iso3": "CCK",
+    "name_tr": "Cocos (Keeling) Adaları",
+    "name_en": "Cocos (Keeling) Islands",
+    "center": [
+      96.83333333,
+      -12.5
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "CHE",
+    "name_tr": "İsviçre",
+    "name_en": "Switzerland",
+    "center": [
+      7.46,
+      46.72
+    ],
+    "continent": "Europe",
+    "currency": "CHF",
+    "un_m49": true
+  },
+  {
+    "iso3": "CHL",
+    "name_tr": "Şili",
+    "name_en": "Chile",
+    "center": [
+      -72.32,
+      -38.15
+    ],
+    "continent": "Americas",
+    "currency": "CLP",
+    "un_m49": true
+  },
+  {
+    "iso3": "CHN",
+    "name_tr": "Çin",
+    "name_en": "China",
+    "center": [
+      106.34,
+      32.5
+    ],
+    "continent": "Asia",
+    "currency": "CNY",
+    "un_m49": true
+  },
+  {
+    "iso3": "CIV",
+    "name_tr": "Côte d’Ivoire",
+    "name_en": "Ivory Coast",
+    "center": [
+      -5.57,
+      7.49
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "CMR",
+    "name_tr": "Kamerun",
+    "name_en": "Cameroon",
+    "center": [
+      12.47,
+      4.59
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "COD",
+    "name_tr": "Kongo - Kinşasa",
+    "name_en": "DR Congo",
+    "center": [
+      23.46,
+      -1.86
+    ],
+    "continent": "Africa",
+    "currency": "CDF",
+    "un_m49": true
+  },
+  {
+    "iso3": "COG",
+    "name_tr": "Kongo - Brazavil",
+    "name_en": "Republic of the Congo",
+    "center": [
+      15.9,
+      0.14
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "COK",
+    "name_tr": "Cook Adaları",
+    "name_en": "Cook Islands",
+    "center": [
+      -159.79,
+      -21.22
+    ],
+    "continent": "Oceania",
+    "currency": "NZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "COL",
+    "name_tr": "Kolombiya",
+    "name_en": "Colombia",
+    "center": [
+      -73.17,
+      3.37
+    ],
+    "continent": "Americas",
+    "currency": "COP",
+    "un_m49": true
+  },
+  {
+    "iso3": "COM",
+    "name_tr": "Komorlar",
+    "name_en": "Comoros",
+    "center": [
+      43.32,
+      -11.73
+    ],
+    "continent": "Africa",
+    "currency": "KMF",
+    "un_m49": true
+  },
+  {
+    "iso3": "CPV",
+    "name_tr": "Cabo Verde",
+    "name_en": "Cape Verde",
+    "center": [
+      -23.64,
+      15.07
+    ],
+    "continent": "Africa",
+    "currency": "CVE",
+    "un_m49": true
+  },
+  {
+    "iso3": "CRI",
+    "name_tr": "Kosta Rika",
+    "name_en": "Costa Rica",
+    "center": [
+      -84.08,
+      10.07
+    ],
+    "continent": "Americas",
+    "currency": "CRC",
+    "un_m49": true
+  },
+  {
+    "iso3": "CUB",
+    "name_tr": "Küba",
+    "name_en": "Cuba",
+    "center": [
+      -77.98,
+      21.33
+    ],
+    "continent": "Americas",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "CUW",
+    "name_tr": "Curaçao",
+    "name_en": "Curaçao",
+    "center": [
+      -68.92,
+      12.15
+    ],
+    "continent": "Americas",
+    "currency": "ANG",
+    "un_m49": true
+  },
+  {
+    "iso3": "CXR",
+    "name_tr": "Christmas Adası",
+    "name_en": "Christmas Island",
+    "center": [
+      105.66666666,
+      -10.5
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "CYM",
+    "name_tr": "Cayman Adaları",
+    "name_en": "Cayman Islands",
+    "center": [
+      -81.24,
+      19.32
+    ],
+    "continent": "Americas",
+    "currency": "KYD",
+    "un_m49": true
+  },
+  {
+    "iso3": "CYP",
+    "name_tr": "Kıbrıs",
+    "name_en": "Cyprus",
+    "center": [
+      33.08,
+      34.91
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "CZE",
+    "name_tr": "Çekya",
+    "name_en": "Czechia",
+    "center": [
+      15.38,
+      49.88
+    ],
+    "continent": "Europe",
+    "currency": "CZK",
+    "un_m49": true
+  },
+  {
+    "iso3": "DEU",
+    "name_tr": "Almanya",
+    "name_en": "Germany",
+    "center": [
+      9.68,
+      50.96
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "DJI",
+    "name_tr": "Cibuti",
+    "name_en": "Djibouti",
+    "center": [
+      42.5,
+      11.98
+    ],
+    "continent": "Africa",
+    "currency": "DJF",
+    "un_m49": true
+  },
+  {
+    "iso3": "DMA",
+    "name_tr": "Dominika",
+    "name_en": "Dominica",
+    "center": [
+      -61.34,
+      15.46
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "DNK",
+    "name_tr": "Danimarka",
+    "name_en": "Denmark",
+    "center": [
+      9.02,
+      55.97
+    ],
+    "continent": "Europe",
+    "currency": "DKK",
+    "un_m49": true
+  },
+  {
+    "iso3": "DOM",
+    "name_tr": "Dominik Cumhuriyeti",
+    "name_en": "Dominican Republic",
+    "center": [
+      -70.65,
+      19.1
+    ],
+    "continent": "Americas",
+    "currency": "DOP",
+    "un_m49": true
+  },
+  {
+    "iso3": "DZA",
+    "name_tr": "Cezayir",
+    "name_en": "Algeria",
+    "center": [
+      2.81,
+      27.4
+    ],
+    "continent": "Africa",
+    "currency": "DZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "ECU",
+    "name_tr": "Ekvador",
+    "name_en": "Ecuador",
+    "center": [
+      -78.19,
+      -1.26
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "EGY",
+    "name_tr": "Mısır",
+    "name_en": "Egypt",
+    "center": [
+      29.45,
+      26.19
+    ],
+    "continent": "Africa",
+    "currency": "EGP",
+    "un_m49": true
+  },
+  {
+    "iso3": "ERI",
+    "name_tr": "Eritre",
+    "name_en": "Eritrea",
+    "center": [
+      38.29,
+      15.79
+    ],
+    "continent": "Africa",
+    "currency": "ERN",
+    "un_m49": true
+  },
+  {
+    "iso3": "ESH",
+    "name_tr": "Batı Sahra",
+    "name_en": "Western Sahara",
+    "center": [
+      -12.63,
+      23.97
+    ],
+    "continent": "Africa",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "ESP",
+    "name_tr": "İspanya",
+    "name_en": "Spain",
+    "center": [
+      -3.46,
+      40.09
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "EST",
+    "name_tr": "Estonya",
+    "name_en": "Estonia",
+    "center": [
+      25.87,
+      58.72
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ETH",
+    "name_tr": "Etiyopya",
+    "name_en": "Ethiopia",
+    "center": [
+      39.09,
+      8.03
+    ],
+    "continent": "Africa",
+    "currency": "ETB",
+    "un_m49": true
+  },
+  {
+    "iso3": "FIN",
+    "name_tr": "Finlandiya",
+    "name_en": "Finland",
+    "center": [
+      27.28,
+      63.25
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "FJI",
+    "name_tr": "Fiji",
+    "name_en": "Fiji",
+    "center": [
+      177.98,
+      -17.83
+    ],
+    "continent": "Oceania",
+    "currency": "FJD",
+    "un_m49": true
+  },
+  {
+    "iso3": "FLK",
+    "name_tr": "Falkland Adaları",
+    "name_en": "Falkland Islands",
+    "center": [
+      -58.74,
+      -51.61
+    ],
+    "continent": "Americas",
+    "currency": "FKP",
+    "un_m49": true
+  },
+  {
+    "iso3": "FRA",
+    "name_tr": "Fransa",
+    "name_en": "France",
+    "center": [
+      2.55,
+      46.7
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "FRO",
+    "name_tr": "Faroe Adaları",
+    "name_en": "Faroe Islands",
+    "center": [
+      -7.06,
+      62.19
+    ],
+    "continent": "Europe",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "FSM",
+    "name_tr": "Mikronezya",
+    "name_en": "Micronesia",
+    "center": [
+      158.23,
+      6.89
+    ],
+    "continent": "Oceania",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "GAB",
+    "name_tr": "Gabon",
+    "name_en": "Gabon",
+    "center": [
+      11.84,
+      -0.44
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "GBR",
+    "name_tr": "Birleşik Krallık",
+    "name_en": "United Kingdom",
+    "center": [
+      -2.12,
+      54.4
+    ],
+    "continent": "Europe",
+    "currency": "GBP",
+    "un_m49": true
+  },
+  {
+    "iso3": "GEO",
+    "name_tr": "Gürcistan",
+    "name_en": "Georgia",
+    "center": [
+      43.74,
+      41.87
+    ],
+    "continent": "Asia",
+    "currency": "GEL",
+    "un_m49": true
+  },
+  {
+    "iso3": "GGY",
+    "name_tr": "Guernsey",
+    "name_en": "Guernsey",
+    "center": [
+      -2.56,
+      49.46
+    ],
+    "continent": "Europe",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "GHA",
+    "name_tr": "Gana",
+    "name_en": "Ghana",
+    "center": [
+      -1.04,
+      7.72
+    ],
+    "continent": "Africa",
+    "currency": "GHS",
+    "un_m49": true
+  },
+  {
+    "iso3": "GIB",
+    "name_tr": "Cebelitarık",
+    "name_en": "Gibraltar",
+    "center": [
+      -5.35,
+      36.13333333
+    ],
+    "continent": "Europe",
+    "currency": "GIP",
+    "un_m49": true
+  },
+  {
+    "iso3": "GIN",
+    "name_tr": "Gine",
+    "name_en": "Guinea",
+    "center": [
+      -10.02,
+      10.62
+    ],
+    "continent": "Africa",
+    "currency": "GNF",
+    "un_m49": true
+  },
+  {
+    "iso3": "GLP",
+    "name_tr": "Guadeloupe",
+    "name_en": "Guadeloupe",
+    "center": [
+      -61.583333,
+      16.25
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "GMB",
+    "name_tr": "Gambiya",
+    "name_en": "Gambia",
+    "center": [
+      -15,
+      13.64
+    ],
+    "continent": "Africa",
+    "currency": "GMD",
+    "un_m49": true
+  },
+  {
+    "iso3": "GNB",
+    "name_tr": "Gine-Bissau",
+    "name_en": "Guinea-Bissau",
+    "center": [
+      -14.52,
+      12.16
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "GNQ",
+    "name_tr": "Ekvator Ginesi",
+    "name_en": "Equatorial Guinea",
+    "center": [
+      8.99,
+      2.33
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "GRC",
+    "name_tr": "Yunanistan",
+    "name_en": "Greece",
+    "center": [
+      21.73,
+      39.49
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "GRD",
+    "name_tr": "Grenada",
+    "name_en": "Grenada",
+    "center": [
+      -61.68,
+      12.11
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "GRL",
+    "name_tr": "Grönland",
+    "name_en": "Greenland",
+    "center": [
+      -39.34,
+      74.32
+    ],
+    "continent": "Americas",
+    "currency": "DKK",
+    "un_m49": true
+  },
+  {
+    "iso3": "GTM",
+    "name_tr": "Guatemala",
+    "name_en": "Guatemala",
+    "center": [
+      -90.5,
+      14.98
+    ],
+    "continent": "Americas",
+    "currency": "GTQ",
+    "un_m49": true
+  },
+  {
+    "iso3": "GUF",
+    "name_tr": "Fransız Guyanası",
+    "name_en": "French Guiana",
+    "center": [
+      -53,
+      4
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "GUM",
+    "name_tr": "Guam",
+    "name_en": "Guam",
+    "center": [
+      144.7,
+      13.35
+    ],
+    "continent": "Oceania",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "GUY",
+    "name_tr": "Guyana",
+    "name_en": "Guyana",
+    "center": [
+      -58.94,
+      5.12
+    ],
+    "continent": "Americas",
+    "currency": "GYD",
+    "un_m49": true
+  },
+  {
+    "iso3": "HKG",
+    "name_tr": "Çin Hong Kong ÖİB",
+    "name_en": "Hong Kong",
+    "center": [
+      114.1,
+      22.45
+    ],
+    "continent": "Asia",
+    "currency": "HKD",
+    "un_m49": true
+  },
+  {
+    "iso3": "HMD",
+    "name_tr": "Heard Adası ve McDonald Adaları",
+    "name_en": "Heard Island and McDonald Islands",
+    "center": [
+      73.51,
+      -53.1
+    ],
+    "continent": "Antarctic",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "HND",
+    "name_tr": "Honduras",
+    "name_en": "Honduras",
+    "center": [
+      -86.89,
+      14.79
+    ],
+    "continent": "Americas",
+    "currency": "HNL",
+    "un_m49": true
+  },
+  {
+    "iso3": "HRV",
+    "name_tr": "Hırvatistan",
+    "name_en": "Croatia",
+    "center": [
+      16.37,
+      45.81
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "HTI",
+    "name_tr": "Haiti",
+    "name_en": "Haiti",
+    "center": [
+      -72.22,
+      19.26
+    ],
+    "continent": "Americas",
+    "currency": "HTG",
+    "un_m49": true
+  },
+  {
+    "iso3": "HUN",
+    "name_tr": "Macaristan",
+    "name_en": "Hungary",
+    "center": [
+      19.45,
+      47.09
+    ],
+    "continent": "Europe",
+    "currency": "HUF",
+    "un_m49": true
+  },
+  {
+    "iso3": "IDN",
+    "name_tr": "Endonezya",
+    "name_en": "Indonesia",
+    "center": [
+      101.89,
+      -0.95
+    ],
+    "continent": "Asia",
+    "currency": "IDR",
+    "un_m49": true
+  },
+  {
+    "iso3": "IMN",
+    "name_tr": "Man Adası",
+    "name_en": "Isle of Man",
+    "center": [
+      -4.53,
+      54.22
+    ],
+    "continent": "Europe",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "IND",
+    "name_tr": "Hindistan",
+    "name_en": "India",
+    "center": [
+      79.36,
+      22.69
+    ],
+    "continent": "Asia",
+    "currency": "INR",
+    "un_m49": true
+  },
+  {
+    "iso3": "IOT",
+    "name_tr": "Britanya Hint Okyanusu Toprakları",
+    "name_en": "British Indian Ocean Territory",
+    "center": [
+      71.35,
+      -6.19
+    ],
+    "continent": "Africa",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "IRL",
+    "name_tr": "İrlanda",
+    "name_en": "Ireland",
+    "center": [
+      -7.8,
+      53.08
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "IRN",
+    "name_tr": "İran",
+    "name_en": "Iran",
+    "center": [
+      54.93,
+      32.17
+    ],
+    "continent": "Asia",
+    "currency": "IRR",
+    "un_m49": true
+  },
+  {
+    "iso3": "IRQ",
+    "name_tr": "Irak",
+    "name_en": "Iraq",
+    "center": [
+      43.26,
+      33.09
+    ],
+    "continent": "Asia",
+    "currency": "IQD",
+    "un_m49": true
+  },
+  {
+    "iso3": "ISL",
+    "name_tr": "İzlanda",
+    "name_en": "Iceland",
+    "center": [
+      -18.67,
+      64.78
+    ],
+    "continent": "Europe",
+    "currency": "ISK",
+    "un_m49": true
+  },
+  {
+    "iso3": "ISR",
+    "name_tr": "İsrail",
+    "name_en": "Israel",
+    "center": [
+      34.85,
+      30.91
+    ],
+    "continent": "Asia",
+    "currency": "ILS",
+    "un_m49": true
+  },
+  {
+    "iso3": "ITA",
+    "name_tr": "İtalya",
+    "name_en": "Italy",
+    "center": [
+      11.08,
+      44.73
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "JAM",
+    "name_tr": "Jamaika",
+    "name_en": "Jamaica",
+    "center": [
+      -77.32,
+      18.14
+    ],
+    "continent": "Americas",
+    "currency": "JMD",
+    "un_m49": true
+  },
+  {
+    "iso3": "JEY",
+    "name_tr": "Jersey",
+    "name_en": "Jersey",
+    "center": [
+      -2.09,
+      49.22
+    ],
+    "continent": "Europe",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "JOR",
+    "name_tr": "Ürdün",
+    "name_en": "Jordan",
+    "center": [
+      36.38,
+      30.81
+    ],
+    "continent": "Asia",
+    "currency": "JOD",
+    "un_m49": true
+  },
+  {
+    "iso3": "JPN",
+    "name_tr": "Japonya",
+    "name_en": "Japan",
+    "center": [
+      138.44,
+      36.14
+    ],
+    "continent": "Asia",
+    "currency": "JPY",
+    "un_m49": true
+  },
+  {
+    "iso3": "KAZ",
+    "name_tr": "Kazakistan",
+    "name_en": "Kazakhstan",
+    "center": [
+      68.69,
+      49.05
+    ],
+    "continent": "Asia",
+    "currency": "KZT",
+    "un_m49": true
+  },
+  {
+    "iso3": "KEN",
+    "name_tr": "Kenya",
+    "name_en": "Kenya",
+    "center": [
+      37.91,
+      0.55
+    ],
+    "continent": "Africa",
+    "currency": "KES",
+    "un_m49": true
+  },
+  {
+    "iso3": "KGZ",
+    "name_tr": "Kırgızistan",
+    "name_en": "Kyrgyzstan",
+    "center": [
+      74.53,
+      41.67
+    ],
+    "continent": "Asia",
+    "currency": "KGS",
+    "un_m49": true
+  },
+  {
+    "iso3": "KHM",
+    "name_tr": "Kamboçya",
+    "name_en": "Cambodia",
+    "center": [
+      104.5,
+      12.65
+    ],
+    "continent": "Asia",
+    "currency": "KHR",
+    "un_m49": true
+  },
+  {
+    "iso3": "KIR",
+    "name_tr": "Kiribati",
+    "name_en": "Kiribati",
+    "center": [
+      -157.38,
+      1.82
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "KNA",
+    "name_tr": "Saint Kitts ve Nevis",
+    "name_en": "Saint Kitts and Nevis",
+    "center": [
+      -62.76,
+      17.34
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "KOR",
+    "name_tr": "Güney Kore",
+    "name_en": "South Korea",
+    "center": [
+      128.13,
+      36.38
+    ],
+    "continent": "Asia",
+    "currency": "KRW",
+    "un_m49": true
+  },
+  {
+    "iso3": "KWT",
+    "name_tr": "Kuveyt",
+    "name_en": "Kuwait",
+    "center": [
+      47.31,
+      29.41
+    ],
+    "continent": "Asia",
+    "currency": "KWD",
+    "un_m49": true
+  },
+  {
+    "iso3": "LAO",
+    "name_tr": "Laos",
+    "name_en": "Laos",
+    "center": [
+      102.53,
+      19.43
+    ],
+    "continent": "Asia",
+    "currency": "LAK",
+    "un_m49": true
+  },
+  {
+    "iso3": "LBN",
+    "name_tr": "Lübnan",
+    "name_en": "Lebanon",
+    "center": [
+      35.99,
+      34.13
+    ],
+    "continent": "Asia",
+    "currency": "LBP",
+    "un_m49": true
+  },
+  {
+    "iso3": "LBR",
+    "name_tr": "Liberya",
+    "name_en": "Liberia",
+    "center": [
+      -9.46,
+      6.45
+    ],
+    "continent": "Africa",
+    "currency": "LRD",
+    "un_m49": true
+  },
+  {
+    "iso3": "LBY",
+    "name_tr": "Libya",
+    "name_en": "Libya",
+    "center": [
+      18.01,
+      26.64
+    ],
+    "continent": "Africa",
+    "currency": "LYD",
+    "un_m49": true
+  },
+  {
+    "iso3": "LCA",
+    "name_tr": "Saint Lucia",
+    "name_en": "Saint Lucia",
+    "center": [
+      -60.98,
+      13.89
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "LIE",
+    "name_tr": "Liechtenstein",
+    "name_en": "Liechtenstein",
+    "center": [
+      9.56,
+      47.11
+    ],
+    "continent": "Europe",
+    "currency": "CHF",
+    "un_m49": true
+  },
+  {
+    "iso3": "LKA",
+    "name_tr": "Sri Lanka",
+    "name_en": "Sri Lanka",
+    "center": [
+      80.7,
+      7.58
+    ],
+    "continent": "Asia",
+    "currency": "LKR",
+    "un_m49": true
+  },
+  {
+    "iso3": "LSO",
+    "name_tr": "Lesotho",
+    "name_en": "Lesotho",
+    "center": [
+      28.25,
+      -29.48
+    ],
+    "continent": "Africa",
+    "currency": "LSL",
+    "un_m49": true
+  },
+  {
+    "iso3": "LTU",
+    "name_tr": "Litvanya",
+    "name_en": "Lithuania",
+    "center": [
+      24.09,
+      55.1
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "LUX",
+    "name_tr": "Lüksemburg",
+    "name_en": "Luxembourg",
+    "center": [
+      6.08,
+      49.73
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "LVA",
+    "name_tr": "Letonya",
+    "name_en": "Latvia",
+    "center": [
+      25.46,
+      57.07
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MAC",
+    "name_tr": "Çin Makao ÖİB",
+    "name_en": "Macau",
+    "center": [
+      113.56,
+      22.13
+    ],
+    "continent": "Asia",
+    "currency": "MOP",
+    "un_m49": true
+  },
+  {
+    "iso3": "MAF",
+    "name_tr": "Saint Martin",
+    "name_en": "Saint Martin",
+    "center": [
+      -63.05,
+      18.08
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MAR",
+    "name_tr": "Fas",
+    "name_en": "Morocco",
+    "center": [
+      -7.19,
+      31.65
+    ],
+    "continent": "Africa",
+    "currency": "MAD",
+    "un_m49": true
+  },
+  {
+    "iso3": "MCO",
+    "name_tr": "Monako",
+    "name_en": "Monaco",
+    "center": [
+      7.4,
+      43.74
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MDA",
+    "name_tr": "Moldova",
+    "name_en": "Moldova",
+    "center": [
+      28.49,
+      47.43
+    ],
+    "continent": "Europe",
+    "currency": "MDL",
+    "un_m49": true
+  },
+  {
+    "iso3": "MDG",
+    "name_tr": "Madagaskar",
+    "name_en": "Madagascar",
+    "center": [
+      46.7,
+      -18.63
+    ],
+    "continent": "Africa",
+    "currency": "MGA",
+    "un_m49": true
+  },
+  {
+    "iso3": "MDV",
+    "name_tr": "Maldivler",
+    "name_en": "Maldives",
+    "center": [
+      73.51,
+      4.17
+    ],
+    "continent": "Asia",
+    "currency": "MVR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MEX",
+    "name_tr": "Meksika",
+    "name_en": "Mexico",
+    "center": [
+      -102.29,
+      23.92
+    ],
+    "continent": "Americas",
+    "currency": "MXN",
+    "un_m49": true
+  },
+  {
+    "iso3": "MHL",
+    "name_tr": "Marshall Adaları",
+    "name_en": "Marshall Islands",
+    "center": [
+      171.19,
+      7.08
+    ],
+    "continent": "Oceania",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "MKD",
+    "name_tr": "Kuzey Makedonya",
+    "name_en": "North Macedonia",
+    "center": [
+      21.56,
+      41.56
+    ],
+    "continent": "Europe",
+    "currency": "MKD",
+    "un_m49": true
+  },
+  {
+    "iso3": "MLI",
+    "name_tr": "Mali",
+    "name_en": "Mali",
+    "center": [
+      -2.04,
+      18.69
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "MLT",
+    "name_tr": "Malta",
+    "name_en": "Malta",
+    "center": [
+      14.43,
+      35.89
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MMR",
+    "name_tr": "Myanmar (Burma)",
+    "name_en": "Myanmar",
+    "center": [
+      95.8,
+      21.57
+    ],
+    "continent": "Asia",
+    "currency": "MMK",
+    "un_m49": true
+  },
+  {
+    "iso3": "MNE",
+    "name_tr": "Karadağ",
+    "name_en": "Montenegro",
+    "center": [
+      19.14,
+      42.8
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MNG",
+    "name_tr": "Moğolistan",
+    "name_en": "Mongolia",
+    "center": [
+      104.15,
+      46
+    ],
+    "continent": "Asia",
+    "currency": "MNT",
+    "un_m49": true
+  },
+  {
+    "iso3": "MNP",
+    "name_tr": "Kuzey Mariana Adaları",
+    "name_en": "Northern Mariana Islands",
+    "center": [
+      145.73,
+      15.19
+    ],
+    "continent": "Oceania",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "MOZ",
+    "name_tr": "Mozambik",
+    "name_en": "Mozambique",
+    "center": [
+      37.84,
+      -13.94
+    ],
+    "continent": "Africa",
+    "currency": "MZN",
+    "un_m49": true
+  },
+  {
+    "iso3": "MRT",
+    "name_tr": "Moritanya",
+    "name_en": "Mauritania",
+    "center": [
+      -9.74,
+      19.59
+    ],
+    "continent": "Africa",
+    "currency": "MRU",
+    "un_m49": true
+  },
+  {
+    "iso3": "MSR",
+    "name_tr": "Montserrat",
+    "name_en": "Montserrat",
+    "center": [
+      -62.19,
+      16.74
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "MTQ",
+    "name_tr": "Martinik",
+    "name_en": "Martinique",
+    "center": [
+      -61,
+      14.666667
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MUS",
+    "name_tr": "Mauritius",
+    "name_en": "Mauritius",
+    "center": [
+      57.57,
+      -20.3
+    ],
+    "continent": "Africa",
+    "currency": "MUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MWI",
+    "name_tr": "Malavi",
+    "name_en": "Malawi",
+    "center": [
+      33.61,
+      -13.39
+    ],
+    "continent": "Africa",
+    "currency": "MWK",
+    "un_m49": true
+  },
+  {
+    "iso3": "MYS",
+    "name_tr": "Malezya",
+    "name_en": "Malaysia",
+    "center": [
+      113.84,
+      2.53
+    ],
+    "continent": "Asia",
+    "currency": "MYR",
+    "un_m49": true
+  },
+  {
+    "iso3": "MYT",
+    "name_tr": "Mayotte",
+    "name_en": "Mayotte",
+    "center": [
+      45.16666666,
+      -12.83333333
+    ],
+    "continent": "Africa",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "NAM",
+    "name_tr": "Namibya",
+    "name_en": "Namibia",
+    "center": [
+      17.11,
+      -20.58
+    ],
+    "continent": "Africa",
+    "currency": "NAD",
+    "un_m49": true
+  },
+  {
+    "iso3": "NCL",
+    "name_tr": "Yeni Kaledonya",
+    "name_en": "New Caledonia",
+    "center": [
+      165.08,
+      -21.06
+    ],
+    "continent": "Oceania",
+    "currency": "XPF",
+    "un_m49": true
+  },
+  {
+    "iso3": "NER",
+    "name_tr": "Nijer",
+    "name_en": "Niger",
+    "center": [
+      9.5,
+      17.45
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "NFK",
+    "name_tr": "Norfolk Adası",
+    "name_en": "Norfolk Island",
+    "center": [
+      167.95,
+      -29.03
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "NGA",
+    "name_tr": "Nijerya",
+    "name_en": "Nigeria",
+    "center": [
+      7.5,
+      9.44
+    ],
+    "continent": "Africa",
+    "currency": "NGN",
+    "un_m49": true
+  },
+  {
+    "iso3": "NIC",
+    "name_tr": "Nikaragua",
+    "name_en": "Nicaragua",
+    "center": [
+      -85.07,
+      12.67
+    ],
+    "continent": "Americas",
+    "currency": "NIO",
+    "un_m49": true
+  },
+  {
+    "iso3": "NIU",
+    "name_tr": "Niue",
+    "name_en": "Niue",
+    "center": [
+      -169.86,
+      -19.05
+    ],
+    "continent": "Oceania",
+    "currency": "NZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "NLD",
+    "name_tr": "Hollanda",
+    "name_en": "Netherlands",
+    "center": [
+      5.61,
+      52.42
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "NOR",
+    "name_tr": "Norveç",
+    "name_en": "Norway",
+    "center": [
+      9.68,
+      61.36
+    ],
+    "continent": "Europe",
+    "currency": "NOK",
+    "un_m49": true
+  },
+  {
+    "iso3": "NPL",
+    "name_tr": "Nepal",
+    "name_en": "Nepal",
+    "center": [
+      83.64,
+      28.3
+    ],
+    "continent": "Asia",
+    "currency": "NPR",
+    "un_m49": true
+  },
+  {
+    "iso3": "NRU",
+    "name_tr": "Nauru",
+    "name_en": "Nauru",
+    "center": [
+      166.93,
+      -0.52
+    ],
+    "continent": "Oceania",
+    "currency": "AUD",
+    "un_m49": true
+  },
+  {
+    "iso3": "NZL",
+    "name_tr": "Yeni Zelanda",
+    "name_en": "New Zealand",
+    "center": [
+      172.79,
+      -39.76
+    ],
+    "continent": "Oceania",
+    "currency": "NZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "OMN",
+    "name_tr": "Umman",
+    "name_en": "Oman",
+    "center": [
+      57.34,
+      22.12
+    ],
+    "continent": "Asia",
+    "currency": "OMR",
+    "un_m49": true
+  },
+  {
+    "iso3": "PAK",
+    "name_tr": "Pakistan",
+    "name_en": "Pakistan",
+    "center": [
+      68.55,
+      29.33
+    ],
+    "continent": "Asia",
+    "currency": "PKR",
+    "un_m49": true
+  },
+  {
+    "iso3": "PAN",
+    "name_tr": "Panama",
+    "name_en": "Panama",
+    "center": [
+      -80.35,
+      8.72
+    ],
+    "continent": "Americas",
+    "currency": "PAB",
+    "un_m49": true
+  },
+  {
+    "iso3": "PCN",
+    "name_tr": "Pitcairn Adaları",
+    "name_en": "Pitcairn Islands",
+    "center": [
+      -128.32,
+      -24.36
+    ],
+    "continent": "Oceania",
+    "currency": "NZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "PER",
+    "name_tr": "Peru",
+    "name_en": "Peru",
+    "center": [
+      -72.9,
+      -12.98
+    ],
+    "continent": "Americas",
+    "currency": "PEN",
+    "un_m49": true
+  },
+  {
+    "iso3": "PHL",
+    "name_tr": "Filipinler",
+    "name_en": "Philippines",
+    "center": [
+      122.47,
+      11.2
+    ],
+    "continent": "Asia",
+    "currency": "PHP",
+    "un_m49": true
+  },
+  {
+    "iso3": "PLW",
+    "name_tr": "Palau",
+    "name_en": "Palau",
+    "center": [
+      134.58,
+      7.52
+    ],
+    "continent": "Oceania",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "PNG",
+    "name_tr": "Papua Yeni Gine",
+    "name_en": "Papua New Guinea",
+    "center": [
+      143.91,
+      -5.7
+    ],
+    "continent": "Oceania",
+    "currency": "PGK",
+    "un_m49": true
+  },
+  {
+    "iso3": "POL",
+    "name_tr": "Polonya",
+    "name_en": "Poland",
+    "center": [
+      19.49,
+      51.99
+    ],
+    "continent": "Europe",
+    "currency": "PLN",
+    "un_m49": true
+  },
+  {
+    "iso3": "PRI",
+    "name_tr": "Porto Riko",
+    "name_en": "Puerto Rico",
+    "center": [
+      -66.48,
+      18.23
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "PRK",
+    "name_tr": "Kuzey Kore",
+    "name_en": "North Korea",
+    "center": [
+      126.44,
+      39.89
+    ],
+    "continent": "Asia",
+    "currency": "KPW",
+    "un_m49": true
+  },
+  {
+    "iso3": "PRT",
+    "name_tr": "Portekiz",
+    "name_en": "Portugal",
+    "center": [
+      -8.27,
+      39.61
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "PRY",
+    "name_tr": "Paraguay",
+    "name_en": "Paraguay",
+    "center": [
+      -60.15,
+      -21.67
+    ],
+    "continent": "Americas",
+    "currency": "PYG",
+    "un_m49": true
+  },
+  {
+    "iso3": "PSE",
+    "name_tr": "Filistin Bölgeleri",
+    "name_en": "Palestine",
+    "center": [
+      35.29,
+      32.05
+    ],
+    "continent": "Asia",
+    "currency": "ILS",
+    "un_m49": true
+  },
+  {
+    "iso3": "PYF",
+    "name_tr": "Fransız Polinezyası",
+    "name_en": "French Polynesia",
+    "center": [
+      -149.46,
+      -17.63
+    ],
+    "continent": "Oceania",
+    "currency": "XPF",
+    "un_m49": true
+  },
+  {
+    "iso3": "QAT",
+    "name_tr": "Katar",
+    "name_en": "Qatar",
+    "center": [
+      51.14,
+      25.24
+    ],
+    "continent": "Asia",
+    "currency": "QAR",
+    "un_m49": true
+  },
+  {
+    "iso3": "REU",
+    "name_tr": "Reunion",
+    "name_en": "Réunion",
+    "center": [
+      55.5,
+      -21.15
+    ],
+    "continent": "Africa",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ROU",
+    "name_tr": "Romanya",
+    "name_en": "Romania",
+    "center": [
+      24.97,
+      45.73
+    ],
+    "continent": "Europe",
+    "currency": "RON",
+    "un_m49": true
+  },
+  {
+    "iso3": "RUS",
+    "name_tr": "Rusya",
+    "name_en": "Russia",
+    "center": [
+      44.69,
+      58.25
+    ],
+    "continent": "Europe",
+    "currency": "RUB",
+    "un_m49": true
+  },
+  {
+    "iso3": "RWA",
+    "name_tr": "Ruanda",
+    "name_en": "Rwanda",
+    "center": [
+      30.1,
+      -1.9
+    ],
+    "continent": "Africa",
+    "currency": "RWF",
+    "un_m49": true
+  },
+  {
+    "iso3": "SAU",
+    "name_tr": "Suudi Arabistan",
+    "name_en": "Saudi Arabia",
+    "center": [
+      44.7,
+      23.81
+    ],
+    "continent": "Asia",
+    "currency": "SAR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SDN",
+    "name_tr": "Sudan",
+    "name_en": "Sudan",
+    "center": [
+      29.26,
+      16.33
+    ],
+    "continent": "Africa",
+    "currency": "SDG",
+    "un_m49": true
+  },
+  {
+    "iso3": "SEN",
+    "name_tr": "Senegal",
+    "name_en": "Senegal",
+    "center": [
+      -14.78,
+      15.14
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "SGP",
+    "name_tr": "Singapur",
+    "name_en": "Singapore",
+    "center": [
+      103.82,
+      1.37
+    ],
+    "continent": "Asia",
+    "currency": "SGD",
+    "un_m49": true
+  },
+  {
+    "iso3": "SGS",
+    "name_tr": "Güney Georgia ve Güney Sandwich Adaları",
+    "name_en": "South Georgia",
+    "center": [
+      -31.06,
+      -55.68
+    ],
+    "continent": "Antarctic",
+    "currency": "SHP",
+    "un_m49": true
+  },
+  {
+    "iso3": "SJM",
+    "name_tr": "Svalbard ve Jan Mayen",
+    "name_en": "Svalbard and Jan Mayen",
+    "center": [
+      20,
+      78
+    ],
+    "continent": "Europe",
+    "currency": "NOK",
+    "un_m49": true
+  },
+  {
+    "iso3": "SLB",
+    "name_tr": "Solomon Adaları",
+    "name_en": "Solomon Islands",
+    "center": [
+      159.17,
+      -8.03
+    ],
+    "continent": "Oceania",
+    "currency": "SBD",
+    "un_m49": true
+  },
+  {
+    "iso3": "SLE",
+    "name_tr": "Sierra Leone",
+    "name_en": "Sierra Leone",
+    "center": [
+      -11.76,
+      8.62
+    ],
+    "continent": "Africa",
+    "currency": "SLL",
+    "un_m49": true
+  },
+  {
+    "iso3": "SLV",
+    "name_tr": "El Salvador",
+    "name_en": "El Salvador",
+    "center": [
+      -88.89,
+      13.69
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "SMR",
+    "name_tr": "San Marino",
+    "name_en": "San Marino",
+    "center": [
+      12.44,
+      43.93
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SOM",
+    "name_tr": "Somali",
+    "name_en": "Somalia",
+    "center": [
+      45.19,
+      3.57
+    ],
+    "continent": "Africa",
+    "currency": "SOS",
+    "un_m49": true
+  },
+  {
+    "iso3": "SPM",
+    "name_tr": "Saint Pierre ve Miquelon",
+    "name_en": "Saint Pierre and Miquelon",
+    "center": [
+      -56.33,
+      47.04
+    ],
+    "continent": "Americas",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SRB",
+    "name_tr": "Sırbistan",
+    "name_en": "Serbia",
+    "center": [
+      20.79,
+      44.19
+    ],
+    "continent": "Europe",
+    "currency": "RSD",
+    "un_m49": true
+  },
+  {
+    "iso3": "SSD",
+    "name_tr": "Güney Sudan",
+    "name_en": "South Sudan",
+    "center": [
+      30.39,
+      7.23
+    ],
+    "continent": "Africa",
+    "currency": "SSP",
+    "un_m49": true
+  },
+  {
+    "iso3": "STP",
+    "name_tr": "Sao Tome ve Principe",
+    "name_en": "São Tomé and Príncipe",
+    "center": [
+      7.02,
+      0.97
+    ],
+    "continent": "Africa",
+    "currency": "STN",
+    "un_m49": true
+  },
+  {
+    "iso3": "SUR",
+    "name_tr": "Surinam",
+    "name_en": "Suriname",
+    "center": [
+      -55.91,
+      4.14
+    ],
+    "continent": "Americas",
+    "currency": "SRD",
+    "un_m49": true
+  },
+  {
+    "iso3": "SVK",
+    "name_tr": "Slovakya",
+    "name_en": "Slovakia",
+    "center": [
+      19.05,
+      48.73
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SVN",
+    "name_tr": "Slovenya",
+    "name_en": "Slovenia",
+    "center": [
+      14.92,
+      46.06
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SWE",
+    "name_tr": "İsveç",
+    "name_en": "Sweden",
+    "center": [
+      19.02,
+      65.86
+    ],
+    "continent": "Europe",
+    "currency": "SEK",
+    "un_m49": true
+  },
+  {
+    "iso3": "SWZ",
+    "name_tr": "Esvatini",
+    "name_en": "Eswatini",
+    "center": [
+      31.47,
+      -26.53
+    ],
+    "continent": "Africa",
+    "currency": "SZL",
+    "un_m49": true
+  },
+  {
+    "iso3": "SXM",
+    "name_tr": "Sint Maarten",
+    "name_en": "Sint Maarten",
+    "center": [
+      -63.07,
+      18.04
+    ],
+    "continent": "Americas",
+    "currency": "ANG",
+    "un_m49": true
+  },
+  {
+    "iso3": "SYC",
+    "name_tr": "Seyşeller",
+    "name_en": "Seychelles",
+    "center": [
+      55.48,
+      -4.68
+    ],
+    "continent": "Africa",
+    "currency": "SCR",
+    "un_m49": true
+  },
+  {
+    "iso3": "SYR",
+    "name_tr": "Suriye",
+    "name_en": "Syria",
+    "center": [
+      38.28,
+      35.01
+    ],
+    "continent": "Asia",
+    "currency": "SYP",
+    "un_m49": true
+  },
+  {
+    "iso3": "TCA",
+    "name_tr": "Turks ve Caicos Adaları",
+    "name_en": "Turks and Caicos Islands",
+    "center": [
+      -71.75,
+      21.82
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "TCD",
+    "name_tr": "Çad",
+    "name_en": "Chad",
+    "center": [
+      18.65,
+      15.14
+    ],
+    "continent": "Africa",
+    "currency": "XAF",
+    "un_m49": true
+  },
+  {
+    "iso3": "TGO",
+    "name_tr": "Togo",
+    "name_en": "Togo",
+    "center": [
+      1.06,
+      8.81
+    ],
+    "continent": "Africa",
+    "currency": "XOF",
+    "un_m49": true
+  },
+  {
+    "iso3": "THA",
+    "name_tr": "Tayland",
+    "name_en": "Thailand",
+    "center": [
+      101.07,
+      15.46
+    ],
+    "continent": "Asia",
+    "currency": "THB",
+    "un_m49": true
+  },
+  {
+    "iso3": "TJK",
+    "name_tr": "Tacikistan",
+    "name_en": "Tajikistan",
+    "center": [
+      72.59,
+      38.2
+    ],
+    "continent": "Asia",
+    "currency": "TJS",
+    "un_m49": true
+  },
+  {
+    "iso3": "TKL",
+    "name_tr": "Tokelau",
+    "name_en": "Tokelau",
+    "center": [
+      -172,
+      -9
+    ],
+    "continent": "Oceania",
+    "currency": "NZD",
+    "un_m49": true
+  },
+  {
+    "iso3": "TKM",
+    "name_tr": "Türkmenistan",
+    "name_en": "Turkmenistan",
+    "center": [
+      58.68,
+      39.86
+    ],
+    "continent": "Asia",
+    "currency": "TMT",
+    "un_m49": true
+  },
+  {
+    "iso3": "TLS",
+    "name_tr": "Timor-Leste",
+    "name_en": "Timor-Leste",
+    "center": [
+      125.85,
+      -8.8
+    ],
+    "continent": "Asia",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "TON",
+    "name_tr": "Tonga",
+    "name_en": "Tonga",
+    "center": [
+      -175.16,
+      -21.21
+    ],
+    "continent": "Oceania",
+    "currency": "TOP",
+    "un_m49": true
+  },
+  {
+    "iso3": "TTO",
+    "name_tr": "Trinidad ve Tobago",
+    "name_en": "Trinidad and Tobago",
+    "center": [
+      -60.92,
+      11
+    ],
+    "continent": "Americas",
+    "currency": "TTD",
+    "un_m49": true
+  },
+  {
+    "iso3": "TUN",
+    "name_tr": "Tunus",
+    "name_en": "Tunisia",
+    "center": [
+      9.01,
+      33.69
+    ],
+    "continent": "Africa",
+    "currency": "TND",
+    "un_m49": true
+  },
+  {
+    "iso3": "TUR",
+    "name_tr": "Türkiye",
+    "name_en": "Türkiye",
+    "center": [
+      34.51,
+      39.35
+    ],
+    "continent": "Asia",
+    "currency": "TRY",
+    "un_m49": true
+  },
+  {
+    "iso3": "TUV",
+    "name_tr": "Tuvalu",
+    "name_en": "Tuvalu",
+    "center": [
+      179.21,
+      -8.51
+    ],
+    "continent": "Oceania",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "TWN",
+    "name_tr": "Tayvan",
+    "name_en": "Taiwan",
+    "center": [
+      120.87,
+      23.65
+    ],
+    "continent": "Asia",
+    "currency": "TWD",
+    "un_m49": false
+  },
+  {
+    "iso3": "TZA",
+    "name_tr": "Tanzanya",
+    "name_en": "Tanzania",
+    "center": [
+      34.96,
+      -6.05
+    ],
+    "continent": "Africa",
+    "currency": "TZS",
+    "un_m49": true
+  },
+  {
+    "iso3": "UGA",
+    "name_tr": "Uganda",
+    "name_en": "Uganda",
+    "center": [
+      32.95,
+      1.97
+    ],
+    "continent": "Africa",
+    "currency": "UGX",
+    "un_m49": true
+  },
+  {
+    "iso3": "UKR",
+    "name_tr": "Ukrayna",
+    "name_en": "Ukraine",
+    "center": [
+      32.14,
+      49.72
+    ],
+    "continent": "Europe",
+    "currency": "UAH",
+    "un_m49": true
+  },
+  {
+    "iso3": "UMI",
+    "name_tr": "ABD Küçük Harici Adaları",
+    "name_en": "United States Minor Outlying Islands",
+    "center": [
+      166.633333,
+      19.3
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "URY",
+    "name_tr": "Uruguay",
+    "name_en": "Uruguay",
+    "center": [
+      -55.97,
+      -32.96
+    ],
+    "continent": "Americas",
+    "currency": "UYU",
+    "un_m49": true
+  },
+  {
+    "iso3": "USA",
+    "name_tr": "Amerika Birleşik Devletleri",
+    "name_en": "United States",
+    "center": [
+      -97.48,
+      39.54
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "UZB",
+    "name_tr": "Özbekistan",
+    "name_en": "Uzbekistan",
+    "center": [
+      64.01,
+      41.69
+    ],
+    "continent": "Asia",
+    "currency": "UZS",
+    "un_m49": true
+  },
+  {
+    "iso3": "VAT",
+    "name_tr": "Vatikan",
+    "name_en": "Vatican City",
+    "center": [
+      12.45,
+      41.9
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": true
+  },
+  {
+    "iso3": "VCT",
+    "name_tr": "Saint Vincent ve Grenadinler",
+    "name_en": "Saint Vincent and the Grenadines",
+    "center": [
+      -61.34,
+      13.09
+    ],
+    "continent": "Americas",
+    "currency": "XCD",
+    "un_m49": true
+  },
+  {
+    "iso3": "VEN",
+    "name_tr": "Venezuela",
+    "name_en": "Venezuela",
+    "center": [
+      -64.6,
+      7.18
+    ],
+    "continent": "Americas",
+    "currency": "VES",
+    "un_m49": true
+  },
+  {
+    "iso3": "VGB",
+    "name_tr": "Britanya Virjin Adaları",
+    "name_en": "British Virgin Islands",
+    "center": [
+      -64.64,
+      18.43
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "VIR",
+    "name_tr": "ABD Virjin Adaları",
+    "name_en": "United States Virgin Islands",
+    "center": [
+      -64.78,
+      17.75
+    ],
+    "continent": "Americas",
+    "currency": "USD",
+    "un_m49": true
+  },
+  {
+    "iso3": "VNM",
+    "name_tr": "Vietnam",
+    "name_en": "Vietnam",
+    "center": [
+      105.39,
+      21.72
+    ],
+    "continent": "Asia",
+    "currency": "VND",
+    "un_m49": true
+  },
+  {
+    "iso3": "VUT",
+    "name_tr": "Vanuatu",
+    "name_en": "Vanuatu",
+    "center": [
+      166.91,
+      -15.37
+    ],
+    "continent": "Oceania",
+    "currency": "VUV",
+    "un_m49": true
+  },
+  {
+    "iso3": "WLF",
+    "name_tr": "Wallis ve Futuna",
+    "name_en": "Wallis and Futuna",
+    "center": [
+      -178.14,
+      -14.29
+    ],
+    "continent": "Oceania",
+    "currency": "XPF",
+    "un_m49": true
+  },
+  {
+    "iso3": "WSM",
+    "name_tr": "Samoa",
+    "name_en": "Samoa",
+    "center": [
+      -172.44,
+      -13.64
+    ],
+    "continent": "Oceania",
+    "currency": "WST",
+    "un_m49": true
+  },
+  {
+    "iso3": "YEM",
+    "name_tr": "Yemen",
+    "name_en": "Yemen",
+    "center": [
+      45.87,
+      15.33
+    ],
+    "continent": "Asia",
+    "currency": "YER",
+    "un_m49": true
+  },
+  {
+    "iso3": "ZAF",
+    "name_tr": "Güney Afrika",
+    "name_en": "South Africa",
+    "center": [
+      23.67,
+      -29.71
+    ],
+    "continent": "Africa",
+    "currency": "ZAR",
+    "un_m49": true
+  },
+  {
+    "iso3": "ZMB",
+    "name_tr": "Zambiya",
+    "name_en": "Zambia",
+    "center": [
+      26.4,
+      -14.66
+    ],
+    "continent": "Africa",
+    "currency": "ZMW",
+    "un_m49": true
+  },
+  {
+    "iso3": "ZWE",
+    "name_tr": "Zimbabve",
+    "name_en": "Zimbabwe",
+    "center": [
+      29.93,
+      -18.91
+    ],
+    "continent": "Africa",
+    "currency": null,
+    "un_m49": true
+  },
+  {
+    "iso3": "KOS",
+    "name_tr": "Kosova",
+    "name_en": "Kosovo",
+    "center": [
+      20.86,
+      42.59
+    ],
+    "continent": "Europe",
+    "currency": "EUR",
+    "un_m49": false
+  },
+  {
+    "iso3": "CYN",
+    "name_tr": "Kuzey Kıbrıs Türk Cumhuriyeti",
+    "name_en": "Turkish Republic of Northern Cyprus",
+    "center": [
+      33.69,
+      35.22
+    ],
+    "continent": "Asia",
+    "currency": null,
+    "un_m49": false
+  },
+  {
+    "iso3": "KAS",
+    "name_tr": "Siachen Buzulu",
+    "name_en": "Siachen Glacier",
+    "center": [
+      77.13,
+      35.34
+    ],
+    "continent": "Asia",
+    "currency": null,
+    "un_m49": false
+  },
+  {
+    "iso3": "SOL",
+    "name_tr": "Somaliland",
+    "name_en": "Somaliland",
+    "center": [
+      46.73,
+      9.44
+    ],
+    "continent": "Africa",
+    "currency": null,
+    "un_m49": false
+  }
+]

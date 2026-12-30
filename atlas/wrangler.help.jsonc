@@ -1,0 +1,37 @@
+{
+  "name": "olric-help-atlas",
+  "main": "scripts/help-worker.mjs",
+  "compatibility_date": "2026-01-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "olric.app/*",
+      "zone_name": "olric.app"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "VISITS",
+        "class_name": "VisitRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "visits-v1",
+      "new_sqlite_classes": [
+        "VisitRoom"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./dist-root/publish",
+    "run_worker_first": [
+      "/live"
+    ],
+    "html_handling": "auto-trailing-slash"
+  }
+}
+
