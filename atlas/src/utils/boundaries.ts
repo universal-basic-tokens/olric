@@ -29,6 +29,7 @@ export function strokeRegions(
   p: GeoProjection,
   globe: boolean,
   zoom: number,
+  moving = false,
 ) {
   const [lon, lat] = p.rotate(),
     [cx, cy] = p.translate(),
@@ -38,7 +39,9 @@ export function strokeRegions(
     st = Math.sin(lat * rad),
     ct = Math.cos(lat * rad);
   ctx.beginPath();
-  let joined = false;
+  let joined = false,
+    lastX = 0,
+    lastY = 0;
   for (let j = 0; j < lines.length; j += 5) {
     const start = lines[j + 3] < -180;
     let x: number, y: number;
@@ -59,7 +62,20 @@ export function strokeRegions(
       [x, y] = pt;
     }
     if (start || !joined) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+    else {
+      // Keep endpoints, but skip subpixel interior segments during rotation.
+      if (
+        moving &&
+        globe &&
+        j + 5 < lines.length &&
+        lines[j + 8] >= -180 &&
+        (x - lastX) ** 2 + (y - lastY) ** 2 < 2.25
+      )
+        continue;
+      ctx.lineTo(x, y);
+    }
+    lastX = x;
+    lastY = y;
     joined = true;
   }
   ctx.strokeStyle =

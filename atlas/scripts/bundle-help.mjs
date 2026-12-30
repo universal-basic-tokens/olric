@@ -37,6 +37,10 @@ for (const folder of ["data", "flags"]) {
       fs.copyFileSync(dir + folder + "/" + file, target + file);
   }
 }
+// Keep hashed textures out of the HTML, served directly by Static Assets.
+fs.mkdirSync(edge + "assets", { recursive: true });
+for (const [asset] of html.matchAll(/assets\/[\w-]+\.webp/g))
+  fs.copyFileSync(dir + asset, edge + asset);
 fs.writeFileSync(edge + "index.html", html);
 fs.writeFileSync(edge + ".assetsignore", "**/*.csv\n");
 fs.writeFileSync(
@@ -49,11 +53,7 @@ fs.writeFileSync(
   Cache-Control: no-cache
 /data/*
   Cache-Control: public, max-age=900
-/flags/*
+/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/flags/*
   Cache-Control: public, max-age=86400
 `,
 );
-
-
-
-

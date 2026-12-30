@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
       let frames = 0;
       const original = CanvasRenderingContext2D.prototype.clearRect;
       CanvasRenderingContext2D.prototype.clearRect = function (...args) {
-        frames++;
+        if (this.canvas.classList.contains("globe-canvas")) frames++;
         return original.apply(this, args);
       };
       window.frameCount = () => frames;
@@ -37,7 +37,7 @@ const assert = require("node:assert/strict");
     assert.equal(await sample(500), 0);
     await p.waitForTimeout(7000);
     assert((await sample(450)) > 1);
-    await p.tap("canvas");
+    await p.tap(".globe-canvas");
     await p.waitForTimeout(1450);
     assert.equal(await sample(500), 0);
     await p.emulateMedia({ reducedMotion: "reduce" });

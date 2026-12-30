@@ -79,3 +79,11 @@ Tıklama testi yalnızca ülke şekillerinde yapılır. İl ve belediye çizgile
 
 
 
+
+## Güneş Sistemi ve Samanyolu
+
+Eksi düğmesi, fare tekerleği veya iki parmakla uzaklaşma, Dünya haritasından temsili yörüngelere ve Samanyolu görünümüne geçer. Yörünge süreleri, boyutlar ve uzaklıklar görsel anlatım için sıkıştırılmıştır. Konumlar astronomik gözlem verisi değildir. Gezegen seçimi ülke ve ücret hesabını değiştirmez.
+
+Doku üretimi yalnızca görsel tasarım değiştiğinde gerekir. Chrome ve Playwright bulunan ortamda atlas dizininden `node scripts/bake-space.cjs` çalıştırın. Dünya görünümünde mevcut Natural Earth geometrisi kullanılır. Diğer gezegenler ve yıldızlar kodla üretilir. Kaynak görseller src/space altındadır. Statik yayın bu dosyaları ayrı önbelleğe alır.
+
+Tarayıcı testi için `ATLAS_URL` ortam değişkenine yerel veya yayımlanmış adresi atayıp `node scripts/space-test.cjs` çalıştırın. Yörünge hareketi, Satürn seçimi, geri dönüş ve azaltılmış hareket ayarı üç ekran genişliğinde sınanır.

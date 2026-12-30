@@ -316,8 +316,7 @@ summary:hover,
 }
 .cosmic .pulse-layer,
 .cosmic .legend,
-.cosmic .map-tooltip,
-.deep .globe-canvas {
+.cosmic .map-tooltip {
   opacity: 0;
   pointer-events: none;
 }
@@ -481,4 +480,109 @@ summary:hover,
   .country-row {
     height: 100%;
   }
+}
+
+.canvas-wrap {
+  touch-action: none;
+}
+.cosmos {
+  overflow: hidden;
+  contain: strict;
+}
+.cosmos .orb,
+.cosmos .disc,
+.cosmos .tracks,
+.cosmos .dust {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.cosmos .orb {
+  width: 128px;
+  height: 128px;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cosmos .rings {
+  position: absolute;
+  width: 234.375%;
+  height: 62.5%;
+  top: 18.75%;
+  left: -67.1875%;
+  transform: rotate(-23deg);
+}
+.cosmos .near {
+  clip-path: inset(50% 0 0);
+}
+.cosmos .surface,
+.cosmos .phase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.cosmos .orb-1 .surface {
+  transform: rotate(-23deg);
+}
+.cosmos .orb-3 .surface {
+  transform: rotate(7deg);
+}
+.cosmos .orb-4 .surface {
+  transform: rotate(82deg);
+}
+.orb-7 .surface {
+  box-shadow:
+    0 0 8px #fff3b9,
+    0 0 30px #ffa643aa,
+    0 0 85px #f69b354d;
+}
+.cosmos .disc,
+.cosmos .tracks {
+  top: 50%;
+  left: 50%;
+}
+.cosmos .disc {
+  height: auto;
+  pointer-events: none;
+}
+.cosmos .dust {
+  inset: 0;
+  opacity: 0.75;
+}
+.dust i {
+  position: absolute;
+  width: 1.4px;
+  height: 1.4px;
+  border-radius: 100%;
+  background: #cde5ff;
+}
+.planet-label[hidden] {
+  display: none;
+}
+.planet-label {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .legend,
+  .pulse-layer {
+    transition: opacity 0.26s ease;
+  }
+  .space-nav {
+    animation: nav-in 0.4s ease-out;
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.globe-canvas[data-flying] ~ .pulse-layer,
+.globe-canvas[data-flying] ~ .map-tooltip {
+  opacity: 0;
+  pointer-events: none;
 }

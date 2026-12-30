@@ -26,7 +26,14 @@ html = html.replace(
     ";window.atlasFiles=" +
     JSON.stringify(data).replaceAll("<", "\\u003c") +
     ";" +
-    read(p).replaceAll("</script", "<\\/script") +
+    read(p)
+      .replace(
+        /\/assets\/[\w-]+\.webp/g,
+        (file) =>
+          "data:image/webp;base64," +
+          fs.readFileSync("dist" + file).toString("base64"),
+      )
+      .replaceAll("</script", "<\\/script") +
     "</script>",
 );
 fs.writeFileSync("../Dunya-Atlasi.html", html);
