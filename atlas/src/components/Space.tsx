@@ -144,7 +144,7 @@ export const Space = memo(function Space({
       const running = active && !reduced && zoom < 1.65 && goal < 2.94;
       if (running) camera.clock += dt;
       if (traveling || running) frame = requestAnimationFrame(draw);
-      if (!traveling && running && now - lastPaint < (goal === 0 ? 49 : 32))
+      if (!traveling && running && now - lastPaint < (goal === 0 ? 60 : 32))
         return;
       lastPaint = now;
       const d = camera.distance,
@@ -172,7 +172,7 @@ export const Space = memo(function Space({
           "translate(-50%,-50%) rotate(" +
           (1 - deep) * -15 +
           "deg) scale(" +
-          Math.exp((1 - deep) * 1.17) +
+          Math.exp((1 - deep) * 0.76) +
           ")";
         stardust.style.transform =
           "rotate(" + -d * 2.1 + "deg) scale(" + (1.4 - d * 0.114) + ")";

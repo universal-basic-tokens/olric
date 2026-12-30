@@ -586,3 +586,9 @@ summary:hover,
   opacity: 0;
   pointer-events: none;
 }
+.cosmic .disc,
+.cosmic .dust,
+.cosmic .tracks,
+.globe-canvas[data-flying] {
+  will-change: transform, opacity;
+}

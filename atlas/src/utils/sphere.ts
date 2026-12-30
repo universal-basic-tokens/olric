@@ -2,6 +2,56 @@
 // then only needs a matrix rotation and a visibility test per vertex.
 import type { Geometry } from "geojson";
 const rad = Math.PI / 180;
+// Douglas–Peucker on the unit sphere. Orthographic projection cannot magnify
+// the chord error beyond radius * epsilon. At a 500 px radius this is 0.55 px.
+export function overviewRing(points: Float64Array) {
+  if (points.length < 24) return points;
+  const keep = new Uint8Array(points.length / 3);
+  keep[0] = 1;
+  keep[keep.length - 1] = 1;
+  const stack = [0, points.length - 3];
+  let count = 2;
+  while (stack.length) {
+    const end = stack.pop()!,
+      start = stack.pop()!;
+    const x = points[start],
+      y = points[start + 1],
+      z = points[start + 2];
+    const a = points[end] - x,
+      b = points[end + 1] - y,
+      c = points[end + 2] - z;
+    const len = a * a + b * b + c * c;
+    let max = 0.0011 ** 2,
+      split = -1;
+    for (let j = start + 3; j < end; j += 3) {
+      const u = points[j] - x,
+        v = points[j + 1] - y,
+        w = points[j + 2] - z;
+      const t = len
+        ? Math.min(1, Math.max(0, (u * a + v * b + w * c) / len))
+        : 0;
+      const dist = (u - a * t) ** 2 + (v - b * t) ** 2 + (w - c * t) ** 2;
+      if (dist > max) {
+        max = dist;
+        split = j;
+      }
+    }
+    if (split !== -1) {
+      keep[split / 3] = 1;
+      count++;
+      stack.push(start, split, split, end);
+    }
+  }
+  if (count < 4 || count === keep.length) return points;
+  const out = new Float64Array(count * 3);
+  for (let i = 0, k = 0; i < keep.length; i++)
+    if (keep[i]) {
+      out[k++] = points[i * 3];
+      out[k++] = points[i * 3 + 1];
+      out[k++] = points[i * 3 + 2];
+    }
+  return out;
+}
 export function prepareGlobe(
   features: { geometry: Geometry; properties: { iso3: string } }[],
 ) {
@@ -13,20 +63,22 @@ export function prepareGlobe(
         : g.type === "MultiPolygon"
           ? g.coordinates.flat()
           : [];
+    const full = rings.map((r) => {
+      const points = new Float64Array(3 * r.length);
+      r.forEach(([lon, lat], i) => {
+        const a = lon * rad,
+          b = lat * rad,
+          h = Math.cos(b);
+        points[i * 3] = Math.sin(a) * h;
+        points[i * 3 + 1] = Math.sin(b);
+        points[i * 3 + 2] = Math.cos(a) * h;
+      });
+      return points;
+    });
     return {
       id: f.properties.iso3,
-      rings: rings.map((r) => {
-        const points = new Float64Array(3 * r.length);
-        r.forEach(([lon, lat], i) => {
-          const a = lon * rad,
-            b = lat * rad,
-            h = Math.cos(b);
-          points[i * 3] = Math.sin(a) * h;
-          points[i * 3 + 1] = Math.sin(b);
-          points[i * 3 + 2] = Math.cos(a) * h;
-        });
-        return points;
-      }),
+      rings: full,
+      overview: full.map(overviewRing),
     };
   });
 }
@@ -45,10 +97,10 @@ export function projectGlobe(
     ct = Math.cos(lat * rad);
   const paths = new Map<string, Path2D>();
   const threshold = fast ? 1.6 : 0.08;
-  for (const { id, rings } of land) {
+  for (const { id, rings, overview } of land) {
     const path = new Path2D();
     let visible = false;
-    for (const ring of rings) {
+    for (const ring of fast && r <= 500 ? overview : rings) {
       let start = -1;
       for (let j = 0; j < ring.length; j += 3) {
         if ((ring[j + 2] * cl - ring[j] * sl) * ct - ring[j + 1] * st >= 0) {
