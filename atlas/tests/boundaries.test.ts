@@ -1,7 +1,11 @@
 import { it, expect } from "vitest";
 import { geoOrthographic } from "d3-geo";
 import { readFileSync } from "node:fs";
-import { visibleTiles, prepareLines } from "../src/utils/boundaries";
+import {
+  visibleTiles,
+  prepareLines,
+  strokeRegions,
+} from "../src/utils/boundaries";
 it("avoids global tile downloads at world zoom", () => {
   expect(visibleTiles(geoOrthographic().scale(400), 1280, 800)).toEqual([]);
 });
@@ -37,4 +41,30 @@ it("keeps the regional layer independent of visitor events and country hit tests
     expect(data.length).toBeGreaterThan(8000);
     expect(prepareLines(data).every(Number.isFinite)).toBe(true);
   }
+});
+
+it("skips offscreen strokes without losing crossing segments or joining separate borders", () => {
+  const ops: string[] = [];
+  const ctx = {
+    beginPath() {},
+    stroke() {},
+    moveTo() {
+      ops.push("move");
+    },
+    lineTo() {
+      ops.push("line");
+    },
+  } as unknown as CanvasRenderingContext2D;
+  const mesh = prepareLines([
+    [-60000, 0, -40000, 0, 40000, 0, 60000, 0],
+    [0, 0, 5000, 0],
+  ]);
+  strokeRegions(
+    ctx,
+    mesh,
+    geoOrthographic().translate([100, 100]).scale(500),
+    true,
+    5,
+  );
+  expect(ops).toEqual(["move", "line", "move", "line"]);
 });

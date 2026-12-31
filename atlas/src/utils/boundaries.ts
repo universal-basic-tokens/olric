@@ -39,6 +39,14 @@ export function strokeRegions(
     st = Math.sin(lat * rad),
     ct = Math.cos(lat * rad);
   ctx.beginPath();
+  // Orthographic maps are centered on the canvas. Reject only segments
+  // wholly outside one edge, preserving both endpoints of crossing lines.
+  const clip = globe && r > Math.max(cx, cy);
+  const outside = (x: number, y: number) =>
+    (x < -4 ? 1 : x > 2 * cx + 4 ? 2 : 0) |
+    (y < -4 ? 4 : y > 2 * cy + 4 ? 8 : 0);
+  let lastSide = 0,
+    penDown = false;
   let joined = false,
     lastX = 0,
     lastY = 0;
@@ -60,6 +68,20 @@ export function strokeRegions(
       const pt = p([lines[j + 3] + (start ? 400 : 0), lines[j + 4]]);
       if (!pt) continue;
       [x, y] = pt;
+    }
+    if (clip) {
+      const side = outside(x, y);
+      if (start || !joined || (side & lastSide) !== 0) penDown = false;
+      else {
+        if (!penDown) ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        penDown = true;
+      }
+      lastX = x;
+      lastY = y;
+      lastSide = side;
+      joined = true;
+      continue;
     }
     if (start || !joined) ctx.moveTo(x, y);
     else {

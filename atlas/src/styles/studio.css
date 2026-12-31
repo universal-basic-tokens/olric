@@ -595,3 +595,14 @@ h1 svg {
     margin: 6px 0 12px;
   }
 }
+/* Keep the same compositor surfaces across the first camera frame.
+   The map and its HUD do not need to repaint each other. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .globe-stage .canvas-wrap {
+    contain: layout paint size;
+  }
+  .globe-stage :is(.sky, .legend, .city-panel, .pulse-layer),
+  .canvas-wrap .cosmos :is(.orb, .phase, .disc, .dust, .tracks) {
+    will-change: transform, opacity;
+  }
+}

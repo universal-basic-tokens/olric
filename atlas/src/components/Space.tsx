@@ -117,6 +117,12 @@ export const Space = memo(function Space({
     const disc = scene.querySelector<HTMLElement>(".disc")!;
     const tracks = scene.querySelector<SVGElement>(".tracks")!;
     const stardust = scene.querySelector<HTMLElement>(".dust")!;
+    // Decode the hidden textures before their first visible frame.
+    // A failed decode leaves the normal image loading path in place.
+    const warm = window.setTimeout(() => {
+      for (const image of scene.querySelectorAll("img"))
+        image.decode?.().catch(() => {});
+    }, 350);
     const camera = state.current;
 
     let w = scene.clientWidth,
@@ -297,13 +303,17 @@ export const Space = memo(function Space({
     retarget.current = () => {
       lastPaint = -Infinity;
       if (!frame) {
-        prev = performance.now();
-        frame = requestAnimationFrame(draw);
+        // After a stationary close-up the orbit loop is asleep. Submit the
+        // first spring step with the new view, before the next browser paint.
+        const now = performance.now();
+        prev = Math.max(prev, now - 1000 / 60);
+        draw(now);
       }
     };
     draw(prev);
     return () => {
       retarget.current = () => {};
+      clearTimeout(warm);
       resize.disconnect();
       cancelAnimationFrame(frame);
       globe.removeAttribute("data-flying");
