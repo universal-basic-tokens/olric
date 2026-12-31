@@ -100,6 +100,12 @@ export const Space = memo(function Space({
   active: boolean;
   reduced: boolean;
 }) {
+  const scale = useRef(zoom);
+  const retarget = useRef(() => {});
+  useLayoutEffect(() => {
+    scale.current = zoom;
+    retarget.current();
+  }, [zoom]);
   const root = useRef<HTMLDivElement>(null);
   const state = useRef({ distance: 0, clock: 0, velocity: 0 });
   useLayoutEffect(() => {
@@ -112,7 +118,7 @@ export const Space = memo(function Space({
     const tracks = scene.querySelector<SVGElement>(".tracks")!;
     const stardust = scene.querySelector<HTMLElement>(".dust")!;
     const camera = state.current;
-    const goal = Math.max(0, -Math.log(zoom));
+
     let w = scene.clientWidth,
       h = scene.clientHeight,
       frame = 0,
@@ -121,6 +127,8 @@ export const Space = memo(function Space({
       paintedDistance = -1;
     const draw = (now: number) => {
       frame = 0;
+      const zoom = scale.current,
+        goal = Math.max(0, -Math.log(zoom));
       const dt = Math.min(0.06, (now - prev) / 1000);
       prev = now;
       // Exact critically damped spring in logarithmic distance. Keep velocity on retarget.
@@ -286,8 +294,16 @@ export const Space = memo(function Space({
       if (!frame) frame = requestAnimationFrame(draw);
     });
     resize.observe(scene);
+    retarget.current = () => {
+      lastPaint = -Infinity;
+      if (!frame) {
+        prev = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
+    };
     draw(prev);
     return () => {
+      retarget.current = () => {};
       resize.disconnect();
       cancelAnimationFrame(frame);
       globe.removeAttribute("data-flying");
@@ -295,7 +311,7 @@ export const Space = memo(function Space({
       gpu.style.opacity = globe.style.opacity = "";
       hits.current = [];
     };
-  }, [zoom, active, reduced, earth, surface, hits]);
+  }, [active, reduced, earth, surface, hits]);
   return (
     <div className="cosmos" ref={root} aria-hidden="true">
       <img className="disc" fetchPriority="low" src={galaxy} alt="" />

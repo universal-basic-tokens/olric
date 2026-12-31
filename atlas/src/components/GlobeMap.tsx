@@ -51,6 +51,8 @@ interface GeoCollection {
 }
 
 interface GlobeMapProps {
+  planet: Target | null;
+  labelPlanet: (target: Target | null) => void;
   focusId: number;
   busy: boolean;
   changeLanguage: (lang: Language) => void;
@@ -84,6 +86,8 @@ const Sky = React.memo(function Sky() {
 const DEFAULT_ROTATION: [number, number, number] = [-34.51, -39.35, 0];
 
 export const GlobeMap: React.FC<GlobeMapProps> = ({
+  planet,
+  labelPlanet,
   focusId,
   busy,
   changeLanguage,
@@ -119,7 +123,6 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
   }, []);
   const [zoom, setZoom] = useState(1);
   const bodies = useRef<Target[]>([]);
-  const [planet, labelPlanet] = useState<Target | null>(null);
 
   const cosmic = mode === "globe" && zoom < 1;
   useEffect(() => {
@@ -1029,7 +1032,9 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
               setZoom(1);
               rotationRef.current = [...DEFAULT_ROTATION];
               targetRotationRef.current = null;
-              draw();
+              speed.current = { time: 0, x: 0, y: 0 };
+              dirty.current = true;
+              wake.current();
             }}
             aria-label={t.resetView}
             title={t.resetView}

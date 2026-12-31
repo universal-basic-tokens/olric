@@ -1,3 +1,5 @@
+import { PlanetPanel } from "./components/PlanetPanel";
+import type { Target } from "./components/Space";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -87,6 +89,7 @@ export const App: React.FC = () => {
 
   const [selectedIso3, setSelectedIso3] = useState<string | null>("TUR");
   const [compareIso3s, setCompareIso3s] = useState<string[]>([]);
+  const [planet, labelPlanet] = useState<Target | null>(null);
   const [activeTab, setActiveTab] = useState<SidebarTab>("detail");
 
   const [budgetUsd, setBudgetUsd] = useState<number>(20);
@@ -245,6 +248,8 @@ export const App: React.FC = () => {
   return (
     <main className="workspace">
       <GlobeMap
+        planet={planet}
+        labelPlanet={labelPlanet}
         focusId={focusId}
         busy={activeTab !== "detail" || showAuditModal}
         changeLanguage={(l) => {
@@ -262,169 +267,185 @@ export const App: React.FC = () => {
         onSelectCountry={choose}
       />
 
-      <aside className="sidebar" aria-label={t.tabDetail}>
-        {error && (
-          <div className="load-warning" role="alert">
-            {t.errorLoading}
-            <button className="recover" onClick={() => retry((n) => n + 1)}>
-              {again}
-            </button>
-          </div>
-        )}
-        {activeTab === "detail" ? (
-          <>
-            <div className="tools">
-              <button className="searchTrigger" onClick={() => go("list")}>
-                <Search size={18} />
-                {t.search}
-                <ChevronsUpDown size={16} />
+      {planet ? (
+        <PlanetPanel
+          id={planet.id}
+          lang={lang}
+          back={() => {
+            labelPlanet(null);
+            setActiveTab("detail");
+            pick(false);
+            refocus((n) => n + 1);
+            window.scrollTo(0, 0);
+          }}
+        />
+      ) : (
+        <aside className="sidebar" aria-label={t.tabDetail}>
+          {error && (
+            <div className="load-warning" role="alert">
+              {t.errorLoading}
+              <button className="recover" onClick={() => retry((n) => n + 1)}>
+                {again}
               </button>
             </div>
-            <CountryDetailPanel
-              key={selectedIso3 + atlas.mode}
-              switchTo={setSeries}
-              country={selectedCountry}
-              atlas={atlas}
-              budgetUsd={budgetUsd}
-              lang={lang}
-            >
-              <div className="settings">
-                <div className="setting">
-                  <span className="field-title">
-                    <Wallet size={15} />
-                    {t.budgetLabel}
-                  </span>
-                  <div className="segments">
-                    {PRESET_BUDGETS.map((n) => (
-                      <button
-                        key={n}
-                        aria-pressed={!custom && budgetUsd === n}
-                        onClick={() => {
-                          showCustom(false);
-                          handlePresetBudget(n);
-                        }}
-                      >
-                        ${n}
-                      </button>
-                    ))}
-                    <button
-                      aria-pressed={custom}
-                      onClick={() => showCustom(true)}
-                    >
-                      {t.customBudget}
-                    </button>
-                  </div>
-                </div>
-                {custom && (
-                  <label className="setting">
-                    USD
-                    <input
-                      autoFocus
-                      type="number"
-                      min=".01"
-                      max="100000"
-                      step="any"
-                      value={customBudgetStr}
-                      onChange={(e) => handleCustomBudgetChange(e.target.value)}
-                      onBlur={() => {
-                        if (Number(customBudgetStr) !== budgetUsd)
-                          setCustomBudgetStr(String(budgetUsd));
-                      }}
-                    />
-                  </label>
-                )}
-                <label className="setting">
-                  <span className="field-title">
-                    <SlidersHorizontal size={15} />
-                    {t.measure}
-                  </span>
-                  <span className="period">
-                    {" "}
-                    <select
-                      value={atlas.mode}
-                      aria-label={t.measure}
-                      onChange={(e) => setSeries(e.target.value)}
-                    >
-                      <option value="annual">{t.latest}</option>
-                      {["2025", "2024", "2023", "2022"].map((y) => (
-                        <option key={y}>{y}</option>
-                      ))}
-                      <option value="monthly">{t.monthly}</option>
-                      <option value="gdp">{t.gdp}</option>
-                      <option value="ecb">{t.ecb}</option>
-                    </select>
-                    <ChevronDown size={15} />
-                  </span>
-                </label>
+          )}
+          {activeTab === "detail" ? (
+            <>
+              <div className="tools">
+                <button className="searchTrigger" onClick={() => go("list")}>
+                  <Search size={18} />
+                  {t.search}
+                  <ChevronsUpDown size={16} />
+                </button>
               </div>
-              <button className="primary" onClick={compare}>
-                <ArrowLeftRight size={17} />
-                {t.compare}
-              </button>
-            </CountryDetailPanel>
-            <footer>
-              <button onClick={() => setShowAuditModal(true)}>
-                <Info size={15} />
-                {t.auditModalTitle}
-              </button>
-            </footer>
-          </>
-        ) : (
-          <>
-            <button
-              className="back"
-              onClick={() => {
-                go(picking ? "compare" : "detail");
-                pick(false);
-              }}
-            >
-              <ArrowLeft size={18} />
-              {t.back}
-            </button>
-            <h2>
-              {activeTab === "compare"
-                ? t.tabCompare
-                : picking
-                  ? t.add
-                  : t.tabList}
-            </h2>
-            {activeTab === "list" ? (
-              <CountryListPanel
-                countries={Array.from(countriesByIso.values()).filter(
-                  (c) => !picking || !compareIso3s.includes(c.iso3),
-                )}
-                counts={atlas.counts}
-                selectedIso3={selectedIso3}
-                lang={lang}
+              <CountryDetailPanel
+                key={selectedIso3 + atlas.mode}
+                switchTo={setSeries}
+                country={selectedCountry}
+                atlas={atlas}
                 budgetUsd={budgetUsd}
-                onSelectCountry={choose}
-              />
-            ) : (
-              <>
-                <ComparePanel
-                  countries={compareCountries}
-                  budgetUsd={budgetUsd}
+                lang={lang}
+              >
+                <div className="settings">
+                  <div className="setting">
+                    <span className="field-title">
+                      <Wallet size={15} />
+                      {t.budgetLabel}
+                    </span>
+                    <div className="segments">
+                      {PRESET_BUDGETS.map((n) => (
+                        <button
+                          key={n}
+                          aria-pressed={!custom && budgetUsd === n}
+                          onClick={() => {
+                            showCustom(false);
+                            handlePresetBudget(n);
+                          }}
+                        >
+                          ${n}
+                        </button>
+                      ))}
+                      <button
+                        aria-pressed={custom}
+                        onClick={() => showCustom(true)}
+                      >
+                        {t.customBudget}
+                      </button>
+                    </div>
+                  </div>
+                  {custom && (
+                    <label className="setting">
+                      USD
+                      <input
+                        autoFocus
+                        type="number"
+                        min=".01"
+                        max="100000"
+                        step="any"
+                        value={customBudgetStr}
+                        onChange={(e) =>
+                          handleCustomBudgetChange(e.target.value)
+                        }
+                        onBlur={() => {
+                          if (Number(customBudgetStr) !== budgetUsd)
+                            setCustomBudgetStr(String(budgetUsd));
+                        }}
+                      />
+                    </label>
+                  )}
+                  <label className="setting">
+                    <span className="field-title">
+                      <SlidersHorizontal size={15} />
+                      {t.measure}
+                    </span>
+                    <span className="period">
+                      {" "}
+                      <select
+                        value={atlas.mode}
+                        aria-label={t.measure}
+                        onChange={(e) => setSeries(e.target.value)}
+                      >
+                        <option value="annual">{t.latest}</option>
+                        {["2025", "2024", "2023", "2022"].map((y) => (
+                          <option key={y}>{y}</option>
+                        ))}
+                        <option value="monthly">{t.monthly}</option>
+                        <option value="gdp">{t.gdp}</option>
+                        <option value="ecb">{t.ecb}</option>
+                      </select>
+                      <ChevronDown size={15} />
+                    </span>
+                  </label>
+                </div>
+                <button className="primary" onClick={compare}>
+                  <ArrowLeftRight size={17} />
+                  {t.compare}
+                </button>
+              </CountryDetailPanel>
+              <footer>
+                <button onClick={() => setShowAuditModal(true)}>
+                  <Info size={15} />
+                  {t.auditModalTitle}
+                </button>
+              </footer>
+            </>
+          ) : (
+            <>
+              <button
+                className="back"
+                onClick={() => {
+                  go(picking ? "compare" : "detail");
+                  pick(false);
+                }}
+              >
+                <ArrowLeft size={18} />
+                {t.back}
+              </button>
+              <h2>
+                {activeTab === "compare"
+                  ? t.tabCompare
+                  : picking
+                    ? t.add
+                    : t.tabList}
+              </h2>
+              {activeTab === "list" ? (
+                <CountryListPanel
+                  countries={Array.from(countriesByIso.values()).filter(
+                    (c) => !picking || !compareIso3s.includes(c.iso3),
+                  )}
+                  counts={atlas.counts}
+                  selectedIso3={selectedIso3}
                   lang={lang}
+                  budgetUsd={budgetUsd}
                   onSelectCountry={choose}
-                  onRemoveCompare={handleToggleCompare}
                 />
-                {compareIso3s.length < 3 && (
-                  <button
-                    className="primary"
-                    onClick={() => {
-                      pick(true);
-                      go("list");
-                    }}
-                  >
-                    <Plus size={18} />
-                    {t.add}
-                  </button>
-                )}
-              </>
-            )}
-          </>
-        )}
-      </aside>
+              ) : (
+                <>
+                  <ComparePanel
+                    countries={compareCountries}
+                    budgetUsd={budgetUsd}
+                    lang={lang}
+                    onSelectCountry={choose}
+                    onRemoveCompare={handleToggleCompare}
+                  />
+                  {compareIso3s.length < 3 && (
+                    <button
+                      className="primary"
+                      onClick={() => {
+                        pick(true);
+                        go("list");
+                      }}
+                    >
+                      <Plus size={18} />
+                      {t.add}
+                    </button>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </aside>
+      )}
       {showAuditModal && (
         <CoverageModal
           atlas={atlas}

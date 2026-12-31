@@ -13,6 +13,13 @@ const { chromium } = require("playwright"),
       p.setDefaultTimeout(8500);
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
+      if (!process.env.ATLAS_URL)
+        await p.route("http://localhost:5197/**", (route) => {
+          const path = new URL(route.request().url()).pathname;
+          return route.fulfill({
+            path: "dist-root/publish" + (path === "/" ? "/index.html" : path),
+          });
+        });
       await p.goto(process.env.ATLAS_URL || "http://localhost:5197");
       await p.waitForSelector(".duration");
       await p
@@ -34,12 +41,26 @@ const { chromium } = require("playwright"),
       if (width > 768) await p.mouse.click(x, y);
       else await p.touchscreen.tap(x, y);
       assert.equal(await p.locator(".planet-label").innerText(), "Satürn");
+      assert.equal(
+        await p.locator(".sidebar .duration,.sidebar .country-title").count(),
+        0,
+      );
+      assert.equal(await p.locator(".planet-info h2").innerText(), "Satürn");
+      assert.match(await p.locator(".planet-info").innerText(), /120.536 km/);
       await p.waitForTimeout(520);
       await p.screenshot({
         path: require("node:os").tmpdir() + "/olric-" + width + "planet.jpg",
       });
       await p.locator(".planet-controls button").last().click();
       assert.equal(await p.locator(".planet-label").innerText(), "Uranüs");
+      assert.equal(await p.locator(".planet-info h2").innerText(), "Uranüs");
+      for (let i = 0; i < 7; i++) {
+        await p.keyboard.press("ArrowRight");
+        assert.equal(
+          await p.locator(".planet-info h2").innerText(),
+          await p.locator(".planet-label").innerText(),
+        );
+      }
       await p.keyboard.press("ArrowLeft");
       assert.equal(await p.locator(".planet-label").innerText(), "Satürn");
       await p.click(".planet-close");
@@ -61,6 +82,14 @@ const { chromium } = require("playwright"),
       const frozen = await position();
       await p.waitForTimeout(350);
       assert.equal(frozen, await position());
+      assert.equal(await value(), before);
+      const saturn = await planet.boundingBox();
+      await p.mouse.click(
+        saturn.x + saturn.width / 2,
+        saturn.y + saturn.height / 2,
+      );
+      await p.click(".planet-info .primary");
+      await p.waitForSelector(".globe-stage:not(.cosmic)");
       assert.equal(await value(), before);
       assert.deepEqual(errors, []);
       console.log(width, "orbit, selection, galaxy, return, reduced motion OK");
