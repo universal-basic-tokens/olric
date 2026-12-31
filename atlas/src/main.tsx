@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./styles/atlas.css";
 import "./styles/orbit.css";
+import "./styles/studio.css";
 
 class Recovery extends Component<{ children: ReactNode }> {
   state = { failed: false };

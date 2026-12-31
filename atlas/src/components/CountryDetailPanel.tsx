@@ -113,7 +113,6 @@ export const CountryDetailPanel: React.FC<CountryDetailPanelProps> = ({
         <small className="geo-code">{c.iso3}</small>
       </h2>
       <div className="metric" aria-live="polite">
-        <i className="measure-line" aria-hidden="true" />
         <p>
           {gdp || monthly ? (
             <>
@@ -122,7 +121,7 @@ export const CountryDetailPanel: React.FC<CountryDetailPanelProps> = ({
             </>
           ) : (
             {
-              tr: `${fmt(budgetUsd)} USD’lik yapay zekâ bütçesi için çalışma süresi`,
+              tr: `${fmt(budgetUsd)} USD’lik yapay zekâ bütçesi için gereken süre`,
               en: `Work time for a ${fmt(budgetUsd)} USD AI budget`,
               de: `Arbeitszeit für ein KI-Budget von ${fmt(budgetUsd)} USD`,
               es: `Tiempo de trabajo para un presupuesto de IA de ${fmt(budgetUsd)} USD`,
@@ -158,6 +157,37 @@ export const CountryDetailPanel: React.FC<CountryDetailPanelProps> = ({
                 </>
               )}
             </div>
+            {!monthly && !gdp && value > 0 && (
+              <div className="day-scale">
+                <div aria-hidden="true">
+                  {Array.from({ length: 40 }, (_, i) => (
+                    <i
+                      key={i}
+                      style={{
+                        opacity:
+                          0.18 + 0.82 * Math.min(1, Math.max(0, value * 5 - i)),
+                      }}
+                    />
+                  ))}
+                </div>
+                <span>
+                  {
+                    {
+                      tr: "8 saatlik iş günü",
+                      en: "8-hour workday",
+                      es: "Jornada de 8 horas",
+                      de: "8-Stunden-Arbeitstag",
+                    }[lang]
+                  }
+                </span>
+                <b>
+                  {new Intl.NumberFormat(lang, {
+                    style: "percent",
+                    maximumSignificantDigits: 3,
+                  }).format(value / 8)}
+                </b>
+              </div>
+            )}
             <p>
               {c.wage_year} ·{" "}
               {gdp

@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { memo, useLayoutEffect, useRef } from "react";
 import type { Language } from "../types";
 import galaxy from "../space/galaxy.webp?no-inline";
@@ -88,24 +89,23 @@ export const Space = memo(function Space({
   zoom,
   hits,
   earth,
+  surface,
   active,
   reduced,
-  selected,
-  tag,
 }: {
   zoom: number;
   hits: React.MutableRefObject<Target[]>;
+  surface: React.RefObject<HTMLCanvasElement | null>;
   earth: React.RefObject<HTMLCanvasElement | null>;
   active: boolean;
   reduced: boolean;
-  selected?: number;
-  tag: React.RefObject<HTMLSpanElement | null>;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const state = useRef({ distance: 0, clock: 0, velocity: 0 });
   useLayoutEffect(() => {
     const scene = root.current!,
-      globe = earth.current!;
+      globe = earth.current!,
+      gpu = surface.current!;
     const layers = Array.from(scene.querySelectorAll<HTMLElement>(".orb"));
     const shadows = layers.map((el) => el.querySelector<HTMLElement>(".phase"));
     const disc = scene.querySelector<HTMLElement>(".disc")!;
@@ -164,9 +164,14 @@ export const Space = memo(function Space({
       const solar = fade * (1 - smooth(1, 1.65, zoom));
       const change = paintedDistance !== d;
       if (change) {
+        if (paintedDistance < 0) {
+          disc.style.width = Math.min(w * 1.1, h * 1.55) + "px";
+          tracks.style.width = ax + "px";
+          tracks.style.height = ay + "px";
+        }
         paintedDistance = d;
         globe.toggleAttribute("data-flying", d > 0.01);
-        disc.style.width = Math.min(w * 1.1, h * 1.55) + "px";
+
         disc.style.opacity = String(smooth(1.76, 2.94, d));
         disc.style.transform =
           "translate(-50%,-50%) rotate(" +
@@ -177,12 +182,24 @@ export const Space = memo(function Space({
         stardust.style.transform =
           "rotate(" + -d * 2.1 + "deg) scale(" + (1.4 - d * 0.114) + ")";
         tracks.style.opacity = String(reveal * fade * 0.55);
-        tracks.style.width = ax + "px";
-        tracks.style.height = ay + "px";
+
         tracks.style.transform =
           "translate(-50%,-50%) rotate(" + angle + "rad) scale(" + orbit + ")";
       }
       const targets: Target[] = [];
+      if (fade === 0) {
+        gpu.style.opacity = globe.style.opacity = "0";
+        // Once the system has receded, only the galactic layers still move.
+        if (
+          hits.current.length ||
+          layers.some((el) => el.style.opacity !== "0")
+        ) {
+          for (const el of layers) el.style.opacity = "0";
+
+          hits.current = [];
+        }
+        return;
+      }
       paths.forEach(([radius, initial, period, size], id) => {
         if (!change && d === 0 && id >= 3) return;
         const theta = initial + (camera.clock * 2 * Math.PI) / period;
@@ -195,7 +212,7 @@ export const Space = memo(function Space({
         if (id === 8) {
           const scale =
             (mix(0.99 * Math.exp(-d), size * 2, reveal) * orbit) / 0.99;
-          globe.style.transform =
+          gpu.style.transform = globe.style.transform =
             d > 0
               ? "translate3d(" +
                 x * reveal +
@@ -206,7 +223,7 @@ export const Space = memo(function Space({
                 ")"
               : "";
           const photo = smooth(0.78, 1.27, d);
-          globe.style.opacity = String(1 - photo);
+          gpu.style.opacity = globe.style.opacity = String(1 - photo);
           const mini = layers[id];
           mini.style.opacity = String(photo * fade);
           mini.style.transform =
@@ -260,14 +277,6 @@ export const Space = memo(function Space({
         }
       });
       hits.current = targets;
-      if (tag.current) {
-        const p = targets.find((t) => t.id === selected);
-        tag.current.hidden = !p;
-        if (p) {
-          tag.current.style.left = Math.max(40, Math.min(w - 40, p.x)) + "px";
-          tag.current.style.top = Math.min(h - 24, p.y + p.r + 5) + "px";
-        }
-      }
     };
     const resize = new ResizeObserver(() => {
       w = scene.clientWidth;
@@ -282,11 +291,11 @@ export const Space = memo(function Space({
       resize.disconnect();
       cancelAnimationFrame(frame);
       globe.removeAttribute("data-flying");
-      globe.style.transform = "";
-      globe.style.opacity = "";
+      gpu.style.transform = globe.style.transform = "";
+      gpu.style.opacity = globe.style.opacity = "";
       hits.current = [];
     };
-  }, [zoom, active, reduced, earth, hits, selected, tag]);
+  }, [zoom, active, reduced, earth, surface, hits]);
   return (
     <div className="cosmos" ref={root} aria-hidden="true">
       <img className="disc" fetchPriority="low" src={galaxy} alt="" />
@@ -334,3 +343,68 @@ export const Space = memo(function Space({
     </div>
   );
 });
+
+const sequence = [6, 5, 0, 3, 1, 4, 2];
+export function PlanetView({
+  id,
+  lang,
+  change,
+}: {
+  id: number;
+  lang: Language;
+  change: (id: number | null) => void;
+}) {
+  const n = sequence.indexOf(id),
+    prev = sequence[(n + 6) % 7],
+    next = sequence[(n + 1) % 7];
+  const title = spaceText(lang);
+  const close = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    close.current?.focus({ preventScroll: true });
+  }, []);
+  useLayoutEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") change(null);
+      if (e.key === "ArrowLeft") change(prev);
+      if (e.key === "ArrowRight") change(next);
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [prev, next, change]);
+  return (
+    <div className="planet-view" role="region" aria-label={title[id]}>
+      <button
+        ref={close}
+        className="planet-close"
+        aria-label={
+          { tr: "Kapat", en: "Close", de: "Schließen", es: "Cerrar" }[lang]
+        }
+        onClick={() => change(null)}
+      >
+        <X size={18} />
+      </button>
+      <div className="planet-art cosmos" key={id}>
+        <div className={"orb orb-" + id}>
+          {id === 1 && <img className="rings" src={rings} alt="" />}
+          <img className="surface" src={bodies[id]} alt="" />
+          <img className="phase" src={phase} alt="" />
+          {id === 1 && <img className="rings near" src={rings} alt="" />}
+        </div>
+      </div>
+      <div className="planet-controls">
+        <button onClick={() => change(prev)}>
+          <ChevronLeft size={16} />
+          {title[prev]}
+        </button>
+        <div aria-live="polite">
+          <small>{title[9]}</small>
+          <strong className="planet-label">{title[id]}</strong>
+        </div>
+        <button onClick={() => change(next)}>
+          {title[next]}
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    </div>
+  );
+}

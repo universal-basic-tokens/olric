@@ -1,5 +1,5 @@
 import { createGlobeGpu } from "../utils/globeGpu";
-import { Space, spaceText, type Target } from "./Space";
+import { Space, PlanetView, spaceText, type Target } from "./Space";
 import {
   drawNames,
   type Place,
@@ -120,7 +120,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
   const [zoom, setZoom] = useState(1);
   const bodies = useRef<Target[]>([]);
   const [planet, labelPlanet] = useState<Target | null>(null);
-  const tag = useRef<HTMLSpanElement>(null);
+
   const cosmic = mode === "globe" && zoom < 1;
   useEffect(() => {
     labelPlanet(null);
@@ -132,6 +132,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     inView &&
     !busy &&
     !resting &&
+    !planet &&
     !prefersReducedMotion &&
     mode === "globe";
   useEffect(() => {
@@ -204,6 +205,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       fromMap.current = false;
       if (zoom > 2) return;
     }
+    labelPlanet(null);
     if (zoom < 1) setZoom(1);
     if (zoom > 6) setZoom(4);
     const [lon, lat] = country.center;
@@ -225,9 +227,12 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
   const flatOrigin = useRef<[number, number]>([0, 0]);
   // Keep the Earth bitmap stable while the space camera is moving.
   const mapZoom = cosmic ? 0 : zoom;
+  // Animate the optical scale without re-rendering the React tree per frame.
+  const optical = useRef(1);
+  const lastTick = useRef(0);
   const getProjection = useCallback(
     (width: number, height: number) => {
-      const zoom = mapZoom;
+      const zoom = mode === "globe" && mapZoom ? optical.current : mapZoom;
       if (mode === "globe") {
         const baseScale = Math.min(width, height) * 0.495;
         return geoOrthographic()
@@ -357,7 +362,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     [countriesByIso, budgetUsd],
   );
   const draw = useCallback(() => {
-    const zoom = mapZoom;
+    const zoom = mode === "globe" && mapZoom ? optical.current : mapZoom;
     const canvas = canvasRef.current;
     if (!canvas || !geoData) return;
     const ctx = canvas.getContext("2d");
@@ -384,6 +389,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       cx = width / 2,
       cy = height / 2;
     const moving =
+      zoom !== mapZoom ||
       zoom === 0 ||
       isDraggingRef.current ||
       !!targetRotationRef.current ||
@@ -392,14 +398,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     const [lon, lat] = rotationRef.current;
     const layer = gpuRef.current!;
     let accelerated = false;
-    if (
-      moving &&
-      mode === "globe" &&
-      zoom >= 1 &&
-      zoom < 2 &&
-      !canvas.hasAttribute("data-flying") &&
-      !gpuFailed.current
-    ) {
+    if (moving && mode === "globe" && zoom <= 16 && !gpuFailed.current) {
       try {
         gpu.current ??= createGlobeGpu(layer, land, geoData.features);
         if (!gpu.current) gpuFailed.current = true;
@@ -517,7 +516,11 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
             visible = cosDist > 0.05;
           }
           if (visible && px >= 0 && px <= width && py >= 0 && py <= height) {
-            const label = lang === "tr" ? sel.name_tr : sel.name_en;
+            const label =
+              sel[
+                ("name_" + lang) as
+                  "name_tr" | "name_en" | "name_de" | "name_es"
+              ] || sel.name_en;
             ctx.font = '600 13px "Inter Variable",sans-serif';
             const w = Math.min(width - 12, ctx.measureText(label).width + 24);
             const x = Math.max(w / 2 + 5, Math.min(width - w / 2 - 5, px)),
@@ -558,6 +561,14 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
     boundaries,
   ]);
 
+  // Keep one frame scheduled even when pinch updates arrive before every paint.
+  const latest = useRef({ draw, mapZoom });
+  React.useLayoutEffect(() => {
+    latest.current = { draw, mapZoom };
+    dirty.current = true;
+    wake.current();
+  }, [draw, mapZoom]);
+
   // Animation & Resize loop
   useEffect(() => {
     const container = containerRef.current;
@@ -584,15 +595,29 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
 
   useEffect(() => {
     if (!inView) return;
-    let rafId = 0,
-      last = performance.now();
+    let rafId = 0;
     const tick = () => {
       rafId = 0;
+      const { draw, mapZoom } = latest.current;
       let needsRedraw = dirty.current;
       dirty.current = false;
       const now = performance.now(),
-        dt = Math.min(50, now - last);
-      last = now;
+        dt = Math.min(50, now - lastTick.current);
+      lastTick.current = now;
+      const goal = mode === "globe" ? Math.max(1, mapZoom) : 1;
+      const diff = Math.log(goal / optical.current);
+      if (diff) {
+        optical.current =
+          prefersReducedMotion ||
+          !mapZoom ||
+          Math.abs(diff) < 0.001 ||
+          goal > 16 ||
+          optical.current > 16
+            ? goal
+            : optical.current * Math.exp(diff * (1 - Math.exp(-dt / 78)));
+        needsRedraw = true;
+        if (optical.current !== goal) wake.current();
+      }
       const ease = 1 - Math.exp(-dt / 95);
 
       if (
@@ -605,7 +630,10 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
         // Shortest angular path for longitude
         let dLon = ((tLon - cLon + 540) % 360) - 180;
         const dLat = tLat - cLat;
-        if (Math.abs(dLon) < 0.25 && Math.abs(dLat) < 0.25) {
+        if (
+          Math.abs(dLon) < 0.08 / Math.max(mapZoom, 1) &&
+          Math.abs(dLat) < 0.08 / Math.max(mapZoom, 1)
+        ) {
           rotationRef.current = [tLon, tLat, tRoll];
           targetRotationRef.current = null;
         } else {
@@ -662,7 +690,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       cancelAnimationFrame(rafId);
       wake.current = () => {};
     };
-  }, [draw, autoRotate, mode, prefersReducedMotion, busy, inView]);
+  }, [autoRotate, mode, prefersReducedMotion, busy, inView]);
 
   const findCountryAtPoint = useCallback(
     (clientX: number, clientY: number): string | null => {
@@ -673,7 +701,10 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       const y = clientY - rect.top;
       const ctx = canvas.getContext("2d");
       if (!ctx) return null;
-      if (gpuRef.current?.style.visibility === "visible") {
+      if (
+        gpuRef.current?.style.visibility === "visible" ||
+        !hitPaths.current.size
+      ) {
         const [lon, lat] = rotationRef.current;
         hitPaths.current = projectGlobe(
           land,
@@ -776,7 +807,8 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
         movedDuringDragRef.current = true;
       }
       const sensitivity =
-        57.29578 / (Math.min(rect.width, rect.height) * 0.495 * zoom);
+        57.29578 /
+        (Math.min(rect.width, rect.height) * 0.495 * optical.current);
       const horizontal =
         sensitivity /
         Math.max(0.18, Math.cos((dragStartRef.current.rot[1] * Math.PI) / 180));
@@ -811,7 +843,13 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       return;
     }
 
-    if (autoRotate || cosmic || canvas.hasAttribute("data-flying")) return;
+    if (
+      optical.current !== zoom ||
+      autoRotate ||
+      cosmic ||
+      canvas.hasAttribute("data-flying")
+    )
+      return;
     const iso3 = findCountryAtPoint(e.clientX, e.clientY);
     if (iso3 && iso3 !== selectedIso3) {
       if (hovered?.iso3 === iso3) return;
@@ -888,9 +926,11 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
                 Math.abs(e.deltaY) * (e.deltaMode === 0 ? 0.003 : 0.09),
               ),
           )
-        : e.deltaY < 0
-          ? 1.32
-          : 1 / 1.32;
+        : Math.pow(
+            1.32,
+            -Math.sign(e.deltaY) *
+              Math.min(1, Math.abs(e.deltaY) / (e.deltaMode === 0 ? 100 : 3)),
+          );
     if (mode === "globe") {
       const rect = e.currentTarget.getBoundingClientRect();
       const pt = getProjection(rect.width, rect.height).invert?.([
@@ -898,10 +938,12 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
         e.clientY - rect.top,
       ]);
       if (pt && zoom >= 1 && factor > 1 && zoom < 1600) {
-        const rot = rotationRef.current;
+        if (prefersReducedMotion || zoom > 16) targetRotationRef.current = null;
+        const rot = targetRotationRef.current ?? rotationRef.current;
         const dx = ((((pt[0] + rot[0]) % 360) + 540) % 360) - 180;
-        targetRotationRef.current = null;
-        rotationRef.current = [
+        const aim =
+          prefersReducedMotion || zoom > 16 ? rotationRef : targetRotationRef;
+        aim.current = [
           rot[0] - dx * (1 - 1 / factor),
           Math.max(
             -85,
@@ -933,7 +975,13 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
         <Globe size={23} strokeWidth={1.65} />
         olric.app <span className="atlas-name">{t.appTitle}</span>
       </h1>
-      <div className="map-toolbar" onClick={rest}>
+      <div
+        className="map-toolbar"
+        onClick={() => {
+          rest();
+          labelPlanet(null);
+        }}
+      >
         <LanguagePicker lang={lang} change={changeLanguage} />
         <div className="map-zoom-controls">
           <button
@@ -994,6 +1042,11 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       {/* Canvas Container */}
       <div
         className="canvas-wrap"
+        style={
+          planet
+            ? { visibility: "hidden", opacity: 0, pointerEvents: "none" }
+            : undefined
+        }
         ref={containerRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -1023,22 +1076,12 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
             zoom={zoom}
             hits={bodies}
             earth={canvasRef}
-            active={inView && !busy}
+            surface={gpuRef}
+            active={inView && !busy && !planet}
             reduced={prefersReducedMotion}
-            tag={tag}
-            selected={planet?.id}
           />
         )}
-        {planet && (
-          <span
-            ref={tag}
-            className="planet-label"
-            role="status"
-            style={{ left: planet.x, top: planet.y + planet.r + 5 }}
-          >
-            {spaceText(lang)[planet.id]}
-          </span>
-        )}
+
         <Visits lang={lang} rows={countriesByIso} position={position} />
         {/* Hover Tooltip */}
         {hovered && hoveredCountry && (
@@ -1081,6 +1124,13 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
         )}
       </div>
 
+      {planet && (
+        <PlanetView
+          id={planet.id}
+          lang={lang}
+          change={(id) => labelPlanet(id === null ? null : { ...planet, id })}
+        />
+      )}
       {zoom >= 7 && !(window as any).atlasFiles && (
         <div className="tile-credit">
           <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">
@@ -1109,7 +1159,10 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
           </button>
         </div>
       )}
-      <div className="legend">
+      <div
+        className="legend"
+        style={planet ? { visibility: "hidden" } : undefined}
+      >
         <span>
           {gdp ? t.gdp : monthly ? t.monthly : t.work + " (" + t.hour + ")"}
         </span>

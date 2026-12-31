@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
+  ChevronsUpDown,
+  SlidersHorizontal,
+  Wallet,
   Search,
   ArrowLeftRight,
   Plus,
@@ -274,6 +277,7 @@ export const App: React.FC = () => {
               <button className="searchTrigger" onClick={() => go("list")}>
                 <Search size={18} />
                 {t.search}
+                <ChevronsUpDown size={16} />
               </button>
             </div>
             <CountryDetailPanel
@@ -286,7 +290,10 @@ export const App: React.FC = () => {
             >
               <div className="settings">
                 <div className="setting">
-                  <span>{t.budgetLabel}</span>
+                  <span className="field-title">
+                    <Wallet size={15} />
+                    {t.budgetLabel}
+                  </span>
                   <div className="segments">
                     {PRESET_BUDGETS.map((n) => (
                       <button
@@ -327,7 +334,10 @@ export const App: React.FC = () => {
                   </label>
                 )}
                 <label className="setting">
-                  {t.measure}
+                  <span className="field-title">
+                    <SlidersHorizontal size={15} />
+                    {t.measure}
+                  </span>
                   <span className="period">
                     {" "}
                     <select

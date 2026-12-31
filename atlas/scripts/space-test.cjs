@@ -34,6 +34,16 @@ const { chromium } = require("playwright"),
       if (width > 768) await p.mouse.click(x, y);
       else await p.touchscreen.tap(x, y);
       assert.equal(await p.locator(".planet-label").innerText(), "Satürn");
+      await p.waitForTimeout(520);
+      await p.screenshot({
+        path: require("node:os").tmpdir() + "/olric-" + width + "planet.jpg",
+      });
+      await p.locator(".planet-controls button").last().click();
+      assert.equal(await p.locator(".planet-label").innerText(), "Uranüs");
+      await p.keyboard.press("ArrowLeft");
+      assert.equal(await p.locator(".planet-label").innerText(), "Satürn");
+      await p.click(".planet-close");
+      await p.locator(".planet-view").waitFor({ state: "detached" });
       assert.equal(before, await value());
       for (let n = 0; n < 3; n++) await minus.click();
       await p.waitForFunction(
