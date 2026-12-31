@@ -1,3 +1,4 @@
+import { createGlobeGpu } from "../utils/globeGpu";
 import { Space, spaceText, type Target } from "./Space";
 import {
   drawNames,
@@ -96,6 +97,9 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const containerRef = useRef<HTMLDivElement>(null);
+  const gpuRef = useRef<HTMLCanvasElement>(null);
+  const gpu = useRef<ReturnType<typeof createGlobeGpu>>(null);
+  const gpuFailed = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [mode, setMode] = useState<MapProjectionMode>("globe");
@@ -309,6 +313,37 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
 
   const wake = useRef<() => void>(() => {});
 
+  useEffect(() => {
+    const layer = gpuRef.current!;
+    function release() {
+      gpu.current?.dispose();
+      gpu.current = null;
+      layer.style.visibility = "hidden";
+    }
+    const redraw = () => {
+      dirty.current = true;
+      wake.current();
+    };
+    function lost(e: Event) {
+      e.preventDefault();
+      gpuFailed.current = true;
+      release();
+      redraw();
+    }
+    function restored() {
+      gpuFailed.current = false;
+      redraw();
+    }
+    layer.addEventListener("webglcontextlost", lost);
+    layer.addEventListener("webglcontextrestored", restored);
+    return () => {
+      layer.removeEventListener("webglcontextlost", lost);
+      layer.removeEventListener("webglcontextrestored", restored);
+      release();
+      gpuFailed.current = false;
+    };
+  }, [land]);
+
   const speed = useRef({ time: 0, x: 0, y: 0 });
   const hoverId = hovered?.iso3;
   const colors = React.useMemo(
@@ -354,74 +389,113 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       !!targetRotationRef.current ||
       autoRotate ||
       Math.abs(speed.current.x) + Math.abs(speed.current.y) > 0.002;
-    ctx.beginPath();
-    if (mode === "globe") ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-    else path({ type: "Sphere" });
-    ctx.fillStyle = "#162f47";
-    ctx.fill();
-    ctx.strokeStyle = "#6295ae";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.beginPath();
-    if (mode === "globe")
-      grid(ctx, rotationRef.current[0], rotationRef.current[1], r, cx, cy);
-    else path(geoGraticule10());
-    ctx.strokeStyle = "#294761";
-    ctx.lineWidth = 0.55;
-    ctx.stroke();
     const [lon, lat] = rotationRef.current;
-    const shapes =
-      mode === "globe"
-        ? projectGlobe(land, lon, lat, r, cx, cy, moving)
-        : new Map(
-            geoData.features.map((f) => [
-              f.properties.iso3,
-              new Path2D(geoPath(projection)(f as GeoJSON.Feature) || ""),
-            ]),
-          );
-    hitPaths.current = shapes;
-    ctx.lineJoin = "round";
-    ctx.lineWidth = moving ? 0.68 : 0.95;
-    ctx.strokeStyle = "#e8f2f4bd";
-    for (const [id, shape] of shapes) {
-      ctx.fillStyle = colors.get(id) || STATUS_COLORS.no_data;
-      ctx.fill(shape, "evenodd");
-      ctx.stroke(shape);
-    }
-    const tiles =
-      zoom >= 7 && !moving && !(window as any).atlasFiles
-        ? visibleTiles(projection, width, height)
-        : [];
-    boundaries.request(tiles, () => {
-      dirty.current = true;
-      wake.current();
-    });
-    const mesh =
-      zoom >= 2 && !moving && fine.current ? fine.current : regions.current;
+    const layer = gpuRef.current!;
+    let accelerated = false;
     if (
-      mesh &&
-      !(tiles.length && tiles.every((t) => boundaries.cache.has(t.key)))
+      moving &&
+      mode === "globe" &&
+      zoom >= 1 &&
+      zoom < 2 &&
+      !canvas.hasAttribute("data-flying") &&
+      !gpuFailed.current
     ) {
-      strokeRegions(ctx, mesh, projection, mode === "globe", zoom, moving);
+      try {
+        gpu.current ??= createGlobeGpu(layer, land, geoData.features);
+        if (!gpu.current) gpuFailed.current = true;
+        else
+          accelerated = gpu.current.render(
+            width,
+            height,
+            r,
+            dpr,
+            lon,
+            lat,
+            colors,
+            regions.current,
+            selectedIso3,
+            compareIso3s,
+            hoverId,
+          );
+      } catch (err) {
+        gpu.current?.dispose();
+        gpu.current = null;
+        gpuFailed.current = true;
+        console.warn("Using the Canvas globe", err);
+      }
     }
-    if (tiles.length) boundaries.draw(ctx, projection, tiles);
-    for (const id of [...compareIso3s, hoverId, selectedIso3]) {
-      const shape = id && shapes.get(id);
-      if (!shape) continue;
-      ctx.lineWidth = id === selectedIso3 ? 2.2 : 1.6;
-      ctx.strokeStyle = id === hoverId ? "#ffffff" : "#172840";
-      ctx.stroke(shape);
+    layer.style.visibility = accelerated ? "visible" : "hidden";
+    if (accelerated) {
+      hitPaths.current.clear();
+    } else {
+      ctx.beginPath();
+      if (mode === "globe") ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      else path({ type: "Sphere" });
+      ctx.fillStyle = "#162f47";
+      ctx.fill();
+      ctx.strokeStyle = "#6295ae";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      if (mode === "globe")
+        grid(ctx, rotationRef.current[0], rotationRef.current[1], r, cx, cy);
+      else path(geoGraticule10());
+      ctx.strokeStyle = "#294761";
+      ctx.lineWidth = 0.55;
+      ctx.stroke();
+      const shapes =
+        mode === "globe"
+          ? projectGlobe(land, lon, lat, r, cx, cy, moving)
+          : new Map(
+              geoData.features.map((f) => [
+                f.properties.iso3,
+                new Path2D(geoPath(projection)(f as GeoJSON.Feature) || ""),
+              ]),
+            );
+      hitPaths.current = shapes;
+      ctx.lineJoin = "round";
+      ctx.lineWidth = moving ? 0.68 : 0.95;
+      ctx.strokeStyle = "#e8f2f4bd";
+      for (const [id, shape] of shapes) {
+        ctx.fillStyle = colors.get(id) || STATUS_COLORS.no_data;
+        ctx.fill(shape, "evenodd");
+        ctx.stroke(shape);
+      }
+      const tiles =
+        zoom >= 7 && !moving && !(window as any).atlasFiles
+          ? visibleTiles(projection, width, height)
+          : [];
+      boundaries.request(tiles, () => {
+        dirty.current = true;
+        wake.current();
+      });
+      const mesh =
+        zoom >= 2 && !moving && fine.current ? fine.current : regions.current;
+      if (
+        mesh &&
+        !(tiles.length && tiles.every((t) => boundaries.cache.has(t.key)))
+      ) {
+        strokeRegions(ctx, mesh, projection, mode === "globe", zoom, moving);
+      }
+      if (tiles.length) boundaries.draw(ctx, projection, tiles);
+      for (const id of [...compareIso3s, hoverId, selectedIso3]) {
+        const shape = id && shapes.get(id);
+        if (!shape) continue;
+        ctx.lineWidth = id === selectedIso3 ? 2.2 : 1.6;
+        ctx.strokeStyle = id === hoverId ? "#ffffff" : "#172840";
+        ctx.stroke(shape);
+      }
+      if (zoom >= 3 && !moving)
+        drawNames(
+          ctx,
+          projection,
+          mode === "globe",
+          names.current,
+          width,
+          height,
+          tiles.flatMap((t) => boundaries.cache.get(t.key)?.towns || []),
+        );
     }
-    if (zoom >= 3 && !moving)
-      drawNames(
-        ctx,
-        projection,
-        mode === "globe",
-        names.current,
-        width,
-        height,
-        tiles.flatMap((t) => boundaries.cache.get(t.key)?.towns || []),
-      );
     position.current?.({ projection, globe: mode === "globe", lon, lat });
     // Pin marker for selected country (helps locate small islands)
     if (selectedIso3 && zoom >= 1 && zoom < 5) {
@@ -599,11 +673,23 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
       const y = clientY - rect.top;
       const ctx = canvas.getContext("2d");
       if (!ctx) return null;
+      if (gpuRef.current?.style.visibility === "visible") {
+        const [lon, lat] = rotationRef.current;
+        hitPaths.current = projectGlobe(
+          land,
+          lon,
+          lat,
+          getProjection(rect.width, rect.height).scale(),
+          rect.width / 2,
+          rect.height / 2,
+          false,
+        );
+      }
       for (const [id, path] of hitPaths.current)
         if (ctx.isPointInPath(path, x, y, "evenodd")) return id;
       return null;
     },
-    [geoData],
+    [geoData, land, getProjection],
   );
 
   const limitZoom = (n: number) =>
@@ -931,6 +1017,7 @@ export const GlobeMap: React.FC<GlobeMapProps> = ({
           aria-label={t.appTitle + " · " + t.search}
         />
 
+        <canvas className="earth-gpu" aria-hidden="true" ref={gpuRef} />
         {mode === "globe" && (
           <Space
             zoom={zoom}
